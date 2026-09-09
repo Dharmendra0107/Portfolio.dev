@@ -488,6 +488,20 @@
   .music-toggle:active{transform:scale(.94)}
   .music-toggle.is-muted{background:rgba(255,194,0,.1);color:var(--gold);border:1.5px solid rgba(255,194,0,.4)}
 
+  /* Shown only right after a muted autoplay succeeds — makes it obvious
+     that music IS running, just silently, and one tap turns on sound. */
+  .music-toggle-hint{
+    position:absolute;left:64px;top:50%;transform:translateY(-50%);
+    background:var(--gold);color:#181818;font-weight:700;font-size:.72rem;
+    padding:6px 12px;border-radius:16px;white-space:nowrap;pointer-events:none;
+    opacity:0;transition:opacity .3s ease;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:3}
+  .music-toggle-hint::before{
+    content:'';position:absolute;left:-5px;top:50%;transform:translateY(-50%);
+    width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;
+    border-right:6px solid var(--gold)}
+  .music-toggle-hint.show{opacity:1;animation:hintPulse 1.6s ease-in-out infinite}
+  @keyframes hintPulse{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.05)}}
+
   /* EXPANDABLE PANEL — same pattern as the DevOps homepage widget: hover
      (or tap on touch) reveals a dedicated play/pause button and a volume
      slider, both wired to the same "Now Playing" audio element.
@@ -2616,6 +2630,7 @@
   <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false" title="Play">
     <i class="fa-solid fa-play" id="musicToggleIcon" aria-hidden="true"></i>
   </button>
+  <span class="music-toggle-hint" id="musicToggleHint">🔇 Tap for sound</span>
 
   <div class="music-panel" id="musicPanel" role="group" aria-label="Music controls">
     <button class="music-panel-play" id="musicPanelPlay" aria-label="Play or pause background music">
@@ -3607,20 +3622,55 @@ function buildCard(p, delay) {
   /* Autoplay by default — plays automatically once the first track is
      loaded, with a muted fallback for browsers that block audible
      autoplay outright. The visitor can pause any time via either play
-     button; an explicit pause is remembered across visits. */
+     button; an explicit pause is remembered across visits. A small
+     badge appears only in the muted case, so it's obvious the music
+     genuinely started and just needs one tap for actual sound.
+
+     This page has no entrance overlay to hook into like the homepage,
+     so instead the very first genuine interaction anywhere on the
+     page — a click, a tap, a keypress — is used to unmute and confirm
+     real, audible playback, since that's a guaranteed user gesture. */
   if (audioEl) {
+    var hintEl = document.getElementById('musicToggleHint');
     var wantsPlay = true;
     try {
       var savedPref = localStorage.getItem('dkProjectMusicOn');
       if (savedPref !== null) wantsPlay = savedPref === '1';
     } catch (err) {}
 
+    window.__dkProjectTryUnmutedPlay = function () {
+      if (!wantsPlay) return;
+      audioEl.muted = false;
+      audioEl.play().then(function () {
+        if (hintEl) hintEl.classList.remove('show');
+      }).catch(function () { /* still blocked — muted fallback below already covers it */ });
+    };
+
     if (wantsPlay) {
       audioEl.play().catch(function () {
         audioEl.muted = true;
-        audioEl.play().catch(function () { /* fully blocked — manual play still works */ });
+        audioEl.play().then(function () {
+          if (hintEl) hintEl.classList.add('show');
+        }).catch(function () { /* fully blocked — manual play still works */ });
       });
     }
+
+    if (hintEl) {
+      var widgetEl = document.getElementById('musicWidget');
+      if (widgetEl) {
+        widgetEl.addEventListener('click', function () { hintEl.classList.remove('show'); }, { once: true });
+      }
+    }
+
+    var firstInteractionProj = function () {
+      document.removeEventListener('click', firstInteractionProj);
+      document.removeEventListener('keydown', firstInteractionProj);
+      document.removeEventListener('touchstart', firstInteractionProj);
+      window.__dkProjectTryUnmutedPlay();
+    };
+    document.addEventListener('click', firstInteractionProj, { once: true });
+    document.addEventListener('keydown', firstInteractionProj, { once: true });
+    document.addEventListener('touchstart', firstInteractionProj, { once: true, passive: true });
 
     audioEl.addEventListener('play', function () {
       try { localStorage.setItem('dkProjectMusicOn', '1'); } catch (err) {}

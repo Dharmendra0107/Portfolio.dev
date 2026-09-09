@@ -868,6 +868,20 @@
       justify-content:center;font-size:1.05rem;z-index:2;cursor:pointer;
       transition:border-color .3s,box-shadow .3s,transform .3s;box-shadow:0 4px 20px rgba(0,0,0,.35)}
     .music-toggle:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 26px rgba(255,194,0,.2)}
+
+    /* Shown only right after a muted autoplay succeeds — makes it obvious
+       that music IS running, just silently, and one tap turns on sound. */
+    .music-toggle-hint{
+      position:absolute;left:64px;top:50%;transform:translateY(-50%);
+      background:var(--gold);color:#181818;font-weight:700;font-size:.72rem;
+      padding:6px 12px;border-radius:16px;white-space:nowrap;pointer-events:none;
+      opacity:0;transition:opacity .3s ease;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:3}
+    .music-toggle-hint::before{
+      content:'';position:absolute;left:-5px;top:50%;transform:translateY(-50%);
+      width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;
+      border-right:6px solid var(--gold)}
+    .music-toggle-hint.show{opacity:1;animation:hintPulse 1.6s ease-in-out infinite}
+    @keyframes hintPulse{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.05)}}
     .music-toggle .ring{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(255,194,0,.35);
       opacity:0;animation:musicPulse 2.2s ease-out infinite}
     .music-toggle.playing .ring{opacity:1}
@@ -1004,18 +1018,42 @@
       background:radial-gradient(ellipse 900px 500px at 50% 55%,rgba(255,194,0,.09) 0%,transparent 70%)}
     #entranceParticles{position:absolute;inset:0;z-index:1;touch-action:none}
     .entrance-btn-wrap{position:absolute;bottom:13%;left:0;right:0;z-index:2;
-      display:flex;justify-content:center;opacity:0;transform:translateY(14px);
-      pointer-events:none;transition:opacity .6s ease,transform .6s ease}
-    .entrance-btn-wrap.show{opacity:1;transform:translateY(0);pointer-events:auto}
-    .entrance-btn{background:transparent;border:2px solid #ffc200;color:#ffc200;
-      padding:14px 36px;border-radius:50px;cursor:pointer;
+      display:flex;justify-content:center;opacity:0;transform:translateY(18px) scale(.9);
+      pointer-events:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+    .entrance-btn-wrap.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+    .entrance-btn{position:relative;background:rgba(0,0,0,.35);border:2px solid #ffc200;color:#ffc200;
+      padding:15px 38px;border-radius:50px;cursor:pointer;overflow:hidden;
       font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;
-      font-size:.82rem;display:inline-flex;align-items:center;gap:12px;
-      transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .2s ease}
-    .entrance-btn:hover{background:#ffc200;color:#000;box-shadow:0 0 28px rgba(255,194,0,.4);transform:translateY(-2px)}
-    .entrance-btn:active{transform:translateY(0)}
+      font-size:.82rem;display:inline-flex;align-items:center;gap:12px;isolation:isolate;
+      backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+      animation:entranceGlow 2.6s ease-in-out infinite;
+      transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .2s ease,border-color .25s ease}
+    @keyframes entranceGlow{
+      0%,100%{box-shadow:0 0 0 0 rgba(255,194,0,.35),0 0 18px rgba(255,194,0,.15)}
+      50%{box-shadow:0 0 0 8px rgba(255,194,0,0),0 0 30px rgba(255,194,0,.35)}
+    }
+    .entrance-btn::before{
+      content:'';position:absolute;inset:-2px;z-index:-1;border-radius:50px;
+      background:conic-gradient(from 0deg,transparent 0%,rgba(255,194,0,.6) 12%,transparent 24%);
+      animation:entranceSpin 3.2s linear infinite;opacity:.7}
+    @keyframes entranceSpin{to{transform:rotate(360deg)}}
+    .entrance-btn::after{
+      content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
+      transform:skewX(-20deg);animation:entranceShimmer 3.2s ease-in-out infinite}
+    @keyframes entranceShimmer{
+      0%{left:-60%}
+      35%,100%{left:130%}
+    }
+    .entrance-btn:hover{background:#ffc200;color:#000;transform:translateY(-3px) scale(1.03);
+      box-shadow:0 0 0 0 rgba(255,194,0,0),0 10px 34px rgba(255,194,0,.45);animation-play-state:paused}
+    .entrance-btn:active{transform:translateY(-1px) scale(.98)}
     .entrance-btn .arrow{transition:transform .25s ease;font-size:1rem}
-    .entrance-btn:hover .arrow{transform:translateX(5px)}
+    .entrance-btn:hover .arrow{transform:translateX(6px)}
+    @media(prefers-reduced-motion:reduce){
+      .entrance-btn{animation:none}
+      .entrance-btn::before,.entrance-btn::after{animation:none;display:none}
+    }
     @media(prefers-reduced-motion:reduce){#entranceOverlay{display:none!important}}
     /* ═══ DHARMENDRA PARTICLE ENTRANCE — CSS END ═══ */
   </style>
@@ -1342,7 +1380,7 @@ class Environment {
   startReveal(){
     this.camera.position.z = 100;
     this.letters.forEach( ( reel ) => { reel.ready = true; } );
-    setTimeout( () => this.onRevealComplete(), 5000 );
+    setTimeout( () => this.onRevealComplete(), 400 );
   }
   onRevealComplete(){
     const btnWrap = document.getElementById( 'entranceBtnWrap' );
@@ -1458,6 +1496,7 @@ class Environment {
 
   function enterSite(){
     try { sessionStorage.setItem( 'dkEntranceSeen', '1' ); } catch ( err ) {}
+    if ( window.__dkTryUnmutedPlay ) window.__dkTryUnmutedPlay();
     var overlay = document.getElementById( 'entranceOverlay' );
     if ( overlay ) {
       overlay.classList.add( 'entrance-hide' );
@@ -2375,6 +2414,7 @@ class Environment {
     <i class="fa-solid fa-music fa-icon" aria-hidden="true"></i>
     <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
   </button>
+  <span class="music-toggle-hint" id="musicToggleHint">🔇 Tap for sound</span>
 
   <div class="music-panel" id="musicPanel" role="group" aria-label="Music controls">
     <button class="music-panel-play" id="musicPanelPlay" aria-label="Play or pause background music">
@@ -2387,8 +2427,8 @@ class Environment {
     </div>
   </div>
 </div>
-<audio id="bgMusic" loop autoplay preload="auto">
-  <source src="audio/denys_brodovskyi-sandbreaker-379630.mp3" type="audio/mpeg"/>
+<audio id="bgMusic" loop preload="none">
+  <source src="audio/theme.mp3" type="audio/mpeg"/>
 </audio>
 
 <div class="mobile-bottom-tab d-lg-none" aria-label="Mobile quick navigation">
@@ -2557,7 +2597,7 @@ class Environment {
 
     audio.addEventListener('error', function () {
       btn.classList.add('error');
-      btn.title = 'Audio unavailable — check that audio/denys_brodovskyi-sandbreaker-379630.mp3 exists next to this HTML file';
+      btn.title = 'Audio unavailable — check that audio/theme.mp3 exists next to this HTML file';
       btn.setAttribute('aria-label', 'Background music unavailable');
       console.error('[music-toggle] audio failed to load. Checked path: ' + audio.currentSrc);
     }, true);
@@ -2607,25 +2647,65 @@ class Environment {
     /* Autoplay by default — plays automatically on load, with a muted
        fallback for browsers that block audible autoplay outright. The
        visitor can pause any time via the widget; their choice is then
-       remembered so an explicit pause sticks across visits. */
+       remembered so an explicit pause sticks across visits. A small
+       badge appears only in the muted case, so it's obvious the music
+       genuinely started and just needs one tap for actual sound.
+
+       This page also has a full-screen "Enter the World" intro overlay
+       that sits above everything, including this widget — so on a
+       first visit nobody can see the widget or the muted-autoplay hint
+       until they click through. That click is a genuine user gesture,
+       which browsers always allow to trigger real, audible sound — so
+       it's exposed here as window.__dkTryUnmutedPlay() and wired into
+       that button below, giving reliable audible playback the instant
+       someone enters the site instead of relying on a second tap. */
+    var hintEl = document.getElementById('musicToggleHint');
     var wantedOn = true;
     try {
       var saved = localStorage.getItem('dkMusicOn');
       if (saved !== null) wantedOn = saved === '1';
     } catch (err) {}
 
-    if (wantedOn) {
+    window.__dkTryUnmutedPlay = function () {
+      if (!wantedOn) return;
       audio.muted = false;
-      audio.load();
+      audio.play().then(function () {
+        setPlaying(true);
+        if (hintEl) hintEl.classList.remove('show');
+      }).catch(function () { /* still blocked for some reason — muted fallback below already covers it */ });
+    };
+
+    if (wantedOn) {
       audio.play().then(function () {
         setPlaying(true);
       }).catch(function () {
         audio.muted = true;
         audio.play().then(function () {
           setPlaying(true);
+          if (hintEl) hintEl.classList.add('show');
         }).catch(function () { setPlaying(false); });
       });
     }
+
+    if (hintEl && widget) {
+      widget.addEventListener('click', function () { hintEl.classList.remove('show'); }, { once: true });
+    }
+
+    /* SAFETY NET — the entrance button is the primary trigger, but if a
+       visitor lands here with the intro already dismissed (revisiting
+       within the same browser session) or clicks the animated 3D letters
+       instead of the button itself, this catches the very first genuine
+       interaction anywhere on the page and uses it the same way. Runs
+       once, then removes itself either way. */
+    var firstInteraction = function () {
+      document.removeEventListener('click', firstInteraction);
+      document.removeEventListener('keydown', firstInteraction);
+      document.removeEventListener('touchstart', firstInteraction);
+      window.__dkTryUnmutedPlay();
+    };
+    document.addEventListener('click', firstInteraction, { once: true });
+    document.addEventListener('keydown', firstInteraction, { once: true });
+    document.addEventListener('touchstart', firstInteraction, { once: true, passive: true });
   })();
 
   (function() {
