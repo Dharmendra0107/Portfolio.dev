@@ -129,6 +129,32 @@
   .sc-count{margin-left:auto;font-size:.78rem;color:var(--text-muted);white-space:nowrap}
   .sc-count b{color:var(--gold)}
 
+  .sc-sort-wrap{position:relative;display:inline-flex;align-items:center}
+  .sc-sort-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+    font-size:.76rem;font-weight:700;cursor:pointer;font-family:var(--font);
+    border:1.5px solid rgba(255,194,0,.22);color:rgba(255,255,255,.86);white-space:nowrap;user-select:none}
+  .sc-sort-btn:hover,.sc-sort-wrap.open .sc-sort-btn{border-color:var(--gold);color:#181818!important;
+    background:var(--gold)!important;background-image:none!important}
+  .sc-sort-val{color:var(--gold)}
+  .sc-sort-btn:hover .sc-sort-val,.sc-sort-wrap.open .sc-sort-btn .sc-sort-val{color:#181818}
+  .sc-sort-caret{font-size:.66rem;transition:transform .22s ease;opacity:.8}
+  .sc-sort-wrap.open .sc-sort-caret{transform:rotate(180deg)}
+  .sc-sort-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:214px;padding:6px;
+    border-radius:14px;background:#0c0c10;border:1.5px solid rgba(255,194,0,.32);
+    z-index:700;display:none;flex-direction:column;gap:3px}
+  .sc-sort-wrap.open .sc-sort-menu{display:flex;animation:viewFade .18s var(--ease)}
+  .sc-sort-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    padding:8px 12px;border-radius:10px;border:none;background:transparent;color:rgba(255,255,255,.84);
+    font-family:var(--font);font-size:.78rem;font-weight:700;text-align:left;cursor:pointer;
+    transition:background .16s ease,color .16s ease}
+  .sc-sort-opt-left{display:inline-flex;align-items:center;gap:8px}
+  .sc-sort-opt-left i{width:14px;text-align:center;color:rgba(255,194,0,.78);font-size:.76rem}
+  .sc-sort-opt-check{font-size:.72rem;color:#181818;opacity:0}
+  .sc-sort-opt:hover{background:rgba(255,194,0,.14);color:#fff}
+  .sc-sort-opt.active{background:var(--gold);color:#181818}
+  .sc-sort-opt.active .sc-sort-opt-left i{color:#181818}
+  .sc-sort-opt.active .sc-sort-opt-check{opacity:1}
+
   .sc-scroll-row{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
   .sc-scroll-row::-webkit-scrollbar{display:none}
   .sc-row-label{font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
@@ -327,6 +353,7 @@
     body{padding-top:0;padding-bottom:84px}
     .sc-toolbar{top:0;padding:10px 0}
     .sc-search-wrap{max-width:none;width:100%}
+    .sc-sort-menu{right:auto;left:0}
     .sc-count{margin-left:0}
     .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .sc-card{padding:0;border-radius:12px}
@@ -353,7 +380,7 @@
   }
 
   /* ═══ LEFT-TO-RIGHT COLOR FILL HOVER EFFECT (no hover shadow/glow) ═══ */
-  .sc-btn-solid,.sc-btn-outline,.sc-mode-btn,
+  .sc-btn-solid,.sc-btn-outline,.sc-mode-btn,.sc-sort-btn,
   .sc-pill,.sc-meta-chip,.sc-link-btn,.sc-preview-btn,.cf-nav,.kb-go,.sc-modal-close,
   .footer-socials a,.scroll-top-btn,.mobile-bottom-tab-link{
     --fill-rest:transparent;
@@ -454,6 +481,15 @@
           <button type="button" class="sc-mode-btn" data-view="coverflow" role="tab" aria-selected="false"><i class="fa-solid fa-cube" aria-hidden="true"></i> 3D Stage</button>
           <button type="button" class="sc-mode-btn" data-view="bento" role="tab" aria-selected="false"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> Bento</button>
           <button type="button" class="sc-mode-btn" data-view="orbit" role="tab" aria-selected="false"><i class="fa-solid fa-infinity" aria-hidden="true"></i> Orbit</button>
+        </div>
+
+        <div class="sc-sort-wrap" id="scSortWrap">
+          <button type="button" class="sc-sort-btn" id="scSortBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="scSortMenu">
+            <i class="fa-solid fa-arrow-up-wide-short" aria-hidden="true"></i>
+            <span>Sort: <strong class="sc-sort-val" id="scSortLabel">Featured</strong></span>
+            <i class="fa-solid fa-chevron-down sc-sort-caret" aria-hidden="true"></i>
+          </button>
+          <div class="sc-sort-menu" id="scSortMenu" role="listbox" aria-label="Sort showcase items"></div>
         </div>
 
         <div class="sc-count" aria-live="polite">Showing <b id="scVisibleCount">0</b> of <span id="scTotalCount">0</span></div>
@@ -559,7 +595,7 @@
      -> UI/UX Demo, and custom live domains -> Live Website.
 ═══════════════════════════════════════════════════════════════════════ */
 var SHOWCASE_ITEMS = [
-  /* ── 69 CLIENT PROJECT SCREENSHOTS (images/project/) ── */
+  /* ── 73 CLIENT PROJECT SCREENSHOTS (images/project/) ── */
   { name: 'AAPS World E-Commerce',       image: 'images/project/aapsworld.com.png',          fullImage: 'images/project/aapsworld-com-full.png',     meta: ['Project', 'Client', 'E-Commerce', 'Full Stack'], url: 'https://aapsworld.com/' },
   { name: 'AAPS World Service Master',   image: 'images/project/aapsworld.in.png',           fullImage: 'images/project/aapsworld-in-full.webp',     meta: ['Project', 'Client', 'Services', 'Full Stack'],   url: 'https://aapsworld.in/' },
   { name: 'Nigam Air Conditioning',      image: 'images/project/nigam.png',                  fullImage: 'images/project/nigam-full.webp',          meta: ['Project', 'Client', 'Services', 'Frontend'],     url: 'https://nigamairconditioning.com/' },
@@ -569,6 +605,7 @@ var SHOWCASE_ITEMS = [
   { name: 'AS Digital Academy',          image: 'images/project/asdigitalacademy.jpg',       fullImage: 'images/project/asdigitalacademy-full.webp', meta: ['Coaching', 'Education', 'Academy'],              url: 'https://asdigitalacademy.online/' },
   { name: 'Exam Prep',                   image: 'images/project/examprep-portal.jpg',        meta: ['Coaching', 'Education', 'Exam', 'Portal'],          url: 'https://examprep.asdigitalacademy.online/' },
   { name: 'Dr Anoop',                    image: 'images/project/dranoop.jpg',                fullImage: 'images/project/dranoop-full.webp',          meta: ['Clinic', 'Medical', 'Hospital', 'Healthcare'],   url: 'https://dranoop.asdigitalacademy.online/' },
+  { name: 'LIFE Fertility & Gynaecology Hospital', image: 'images/project/life-fertility.webp',   fullImage: 'images/project/life-fertility-full.webp',   meta: ['UI/UX', 'Hospital', 'Healthcare', 'Clinic', 'Gynaecology', 'Fertility'], type: 'demo', addedOrder: 69.5, url: 'https://life-fertility-hospital-homepage.dksilentkiller.workers.dev/' },
   { name: 'Hospital Website',            image: 'images/project/hospital-website.jpg',       fullImage: 'images/project/hospital-index-full.webp',   meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/' },
   { name: 'Hospital Website II',         image: 'images/project/hospital-website-2.jpg',     fullImage: 'images/project/hospital-index1-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index1.html' },
   { name: 'Hospital Website 2',          image: 'images/project/hospital-index2.png',        fullImage: 'images/project/hospital-index2-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index2.html' },
@@ -683,11 +720,32 @@ var SHOWCASE_ITEMS = [
       { label: 'Student Portal', src: 'images/project/meridian-campus-student.webp' },
       { label: 'Parent Portal',  src: 'images/project/meridian-campus-parent.webp' },
       { label: 'Login',          src: 'images/project/meridian-campus-login.webp' }
-    ], meta: ['ERP', 'Dashboard', 'Coaching', 'Education', 'Academy', 'Campus'],                           url: 'https://codecloud-labs.github.io/Campus_Operating_System/' }
+    ], meta: ['ERP', 'Dashboard', 'Coaching', 'Education', 'Academy', 'Campus'],                           url: 'https://codecloud-labs.github.io/Campus_Operating_System/' },
+  { name: 'LeadFlow — Lead Management ERP',      image: 'images/project/leadflow-dashboard.webp',     slides: [
+      { label: 'Dashboard',       src: 'images/project/leadflow-dashboard.webp' },
+      { label: 'Lead List',       src: 'images/project/leadflow-leads.webp' },
+      { label: 'Follow-ups',      src: 'images/project/leadflow-followups.webp' },
+      { label: 'Reports',         src: 'images/project/leadflow-reports.webp' },
+      { label: 'Analytics',       src: 'images/project/leadflow-analytics.webp' },
+      { label: 'Role Matrix',     src: 'images/project/leadflow-roles.webp' }
+    ], meta: ['ERP', 'CRM', 'Dashboard', 'UI/UX', 'React', 'SaaS'],                       type: 'demo', url: 'https://lead-management-system-erp-react.dksilentkiller.workers.dev/' },
+  { name: 'Medicare — Hospital Management ERP (React)', image: 'images/project/medicare-react-superadmin.webp', slides: [
+      { label: 'Super Admin',    src: 'images/project/medicare-react-superadmin.webp' },
+      { label: 'Hospital Admin', src: 'images/project/medicare-react-admin.webp' },
+      { label: 'Doctor',         src: 'images/project/medicare-react-doctor.webp' },
+      { label: 'Receptionist',   src: 'images/project/medicare-react-receptionist.webp' },
+      { label: 'Nurse',          src: 'images/project/medicare-react-nurse.webp' },
+      { label: 'Lab Tech',       src: 'images/project/medicare-react-lab.webp' },
+      { label: 'Pharmacist',     src: 'images/project/medicare-react-pharmacist.webp' },
+      { label: 'Accountant',     src: 'images/project/medicare-react-accountant.webp' },
+      { label: 'HR Manager',     src: 'images/project/medicare-react-hr.webp' },
+      { label: 'Role Login',     src: 'images/project/medicare-react-login.webp' }
+    ], meta: ['Hospital-ERP', 'ERP', 'Hospital', 'Healthcare', 'UI/UX', 'React', 'Dashboard'], type: 'demo', url: 'https://hospital-management-erp-react.dksilentkiller.workers.dev/' },
+  { name: 'LIFE Fertility & Gynaecology — Web Edition', image: 'images/project/life-fertility-html.webp', fullImage: 'images/project/life-fertility-html-full.webp', meta: ['UI/UX', 'Hospital', 'Healthcare', 'Clinic', 'Gynaecology', 'Fertility', 'Website'], type: ['demo', 'github'], url: 'https://codecloud-labs.github.io/Life-Fertility-Hospital-Homepage-html-website-/' }
 ];
 
 (function () {
-  var DEMO_HOST_RE = /(?:^|\.)(vercel\.app|netlify\.app|onrender\.com|pages\.dev|web\.app|firebaseapp\.com|surge\.sh)$/i;
+  var DEMO_HOST_RE = /(?:^|\.)(vercel\.app|netlify\.app|onrender\.com|pages\.dev|web\.app|firebaseapp\.com|surge\.sh|workers\.dev)$/i;
   var GITHUB_HOST_RE = /(?:^|\.)(github\.io|github\.com)$/i;
   var TYPE_FILTERS = [
     { id: 'all',    label: 'All',                      icon: '' },
@@ -696,10 +754,20 @@ var SHOWCASE_ITEMS = [
     { id: 'github', label: 'Frontend (GitHub Pages)',  icon: 'fa-brands fa-github' }
   ];
 
+  var SORT_OPTIONS = [
+    { key: 'default', label: 'Featured Order', shortLabel: 'Featured',     icon: 'fa-solid fa-star' },
+    { key: 'newest',  label: 'Newest Added',   shortLabel: 'Newest',       icon: 'fa-solid fa-clock' },
+    { key: 'oldest',  label: 'Oldest First',   shortLabel: 'Oldest',       icon: 'fa-solid fa-hourglass-start' },
+    { key: 'az',      label: 'Name: A → Z',    shortLabel: 'A → Z',        icon: 'fa-solid fa-arrow-down-a-z' },
+    { key: 'za',      label: 'Name: Z → A',    shortLabel: 'Z → A',        icon: 'fa-solid fa-arrow-up-z-a' },
+    { key: 'rich',    label: 'Most Screens',   shortLabel: 'Most Screens', icon: 'fa-solid fa-layer-group' }
+  ];
+
   var state = {
     query: '',
     type: 'all',
     meta: 'All',
+    sort: 'default',
     view: 'mosaic',
     cfIndex: 0,
     modalIdx: -1
@@ -736,9 +804,22 @@ var SHOWCASE_ITEMS = [
     return ['demo'];
   }
 
+  function compareNames(a, b) {
+    return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+  }
+
+  function getRecencyOrder(entry) {
+    return typeof entry.item.addedOrder === 'number' ? entry.item.addedOrder : entry.idx;
+  }
+
+  function getRichnessScore(item) {
+    if (Array.isArray(item.slides) && item.slides.length > 1) return item.slides.length + 1;
+    return item.fullImage ? 1 : 0;
+  }
+
   function getFiltered() {
     var q = state.query.trim().toLowerCase();
-    return SHOWCASE_ITEMS.map(function (item, idx) {
+    var list = SHOWCASE_ITEMS.map(function (item, idx) {
       return { item: item, idx: idx };
     }).filter(function (entry) {
       var it = entry.item;
@@ -751,6 +832,29 @@ var SHOWCASE_ITEMS = [
       if (!q) return true;
       var hay = (it.name + ' ' + it.meta.join(' ') + ' ' + it.url).toLowerCase();
       return hay.indexOf(q) !== -1;
+    });
+
+    if (state.sort === 'default') return list;
+    return list.sort(function (a, b) {
+      if (state.sort === 'az') {
+        var cmpAz = compareNames(a.item.name, b.item.name);
+        return cmpAz !== 0 ? cmpAz : a.idx - b.idx;
+      }
+      if (state.sort === 'za') {
+        var cmpZa = compareNames(b.item.name, a.item.name);
+        return cmpZa !== 0 ? cmpZa : a.idx - b.idx;
+      }
+      if (state.sort === 'newest') {
+        return getRecencyOrder(b) - getRecencyOrder(a);
+      }
+      if (state.sort === 'oldest') {
+        return getRecencyOrder(a) - getRecencyOrder(b);
+      }
+      if (state.sort === 'rich') {
+        var diff = getRichnessScore(b.item) - getRichnessScore(a.item);
+        return diff !== 0 ? diff : a.idx - b.idx;
+      }
+      return a.idx - b.idx;
     });
   }
 
@@ -1056,10 +1160,68 @@ var SHOWCASE_ITEMS = [
     });
   }
 
+  function renderSortMenu() {
+    var menu = document.getElementById('scSortMenu');
+    var lbl = document.getElementById('scSortLabel');
+    var active = SORT_OPTIONS.find(function (o) { return o.key === state.sort; }) || SORT_OPTIONS[0];
+    if (lbl) lbl.textContent = active.shortLabel;
+    if (!menu) return;
+    menu.innerHTML = SORT_OPTIONS.map(function (opt) {
+      var on = opt.key === active.key;
+      return '<button type="button" class="sc-sort-opt' + (on ? ' active' : '') + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '" data-sort="' + esc(opt.key) + '">' +
+        '<span class="sc-sort-opt-left"><i class="' + opt.icon + '" aria-hidden="true"></i><span>' + esc(opt.label) + '</span></span>' +
+        '<i class="fa-solid fa-check sc-sort-opt-check" aria-hidden="true"></i>' +
+      '</button>';
+    }).join('');
+  }
+
+  function closeSortMenu() {
+    var wrap = document.getElementById('scSortWrap');
+    var btn = document.getElementById('scSortBtn');
+    if (wrap) wrap.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function setSort(sortKey, shouldRender) {
+    if (!SORT_OPTIONS.some(function (o) { return o.key === sortKey; })) sortKey = 'default';
+    state.sort = sortKey;
+    state.cfIndex = 0;
+    renderSortMenu();
+    closeSortMenu();
+    if (shouldRender !== false) renderAll();
+  }
+
   /* Event Wiring */
   buildTypeBar();
   buildMetaBar();
+  renderSortMenu();
   renderAll();
+
+  var sortWrap = document.getElementById('scSortWrap');
+  var sortBtn = document.getElementById('scSortBtn');
+  var sortMenu = document.getElementById('scSortMenu');
+  if (sortBtn && sortMenu && sortWrap) {
+    sortBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !sortWrap.classList.contains('open');
+      sortWrap.classList.toggle('open', open);
+      sortBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    sortMenu.addEventListener('click', function (e) {
+      var opt = e.target.closest('[data-sort]');
+      if (!opt) return;
+      setSort(opt.dataset.sort, true);
+    });
+    document.addEventListener('click', function (e) {
+      if (!sortWrap.contains(e.target)) closeSortMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sortWrap.classList.contains('open')) {
+        closeSortMenu();
+        sortBtn.focus();
+      }
+    });
+  }
 
   var searchEl = document.getElementById('scSearch');
   var clearBtn = document.getElementById('scSearchClear');
@@ -1102,11 +1264,15 @@ var SHOWCASE_ITEMS = [
     state.query = '';
     state.type = 'all';
     state.meta = 'All';
+    state.sort = 'default';
+    state.cfIndex = 0;
     searchEl.value = '';
     clearBtn.classList.remove('show');
     kbdHint.style.display = '';
     buildTypeBar();
     buildMetaBar();
+    renderSortMenu();
+    closeSortMenu();
     renderAll();
   });
 
