@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showcase &amp; Visual Lab — Dharmendra Kumar Yadav</title>
+  <meta name="description" content="Interactive visual showcase by Dharmendra Kumar Yadav — explore websites, client builds, ERP systems, and dashboards with instant search, meta filters, 3D stage, bento, and orbit views." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="shortcut icon" href="images/dklogo.png" type="image/x-png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+  :root{
+    --gold:#ffc200;--gold-dark:#ffb300;
+    --bg-dark:#000000;--card-bg:rgba(255,255,255,0.04);
+    --border:rgba(255,194,0,0.18);--text-muted:#b9b8b8;
+    --font:'Maven Pro',sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{font-family:var(--font);background:var(--bg-dark);color:#fff;overflow-x:hidden;padding-top:0}
+  a{text-decoration:none!important;transition:color .3s}
+  a:hover{color:var(--gold)!important}
+  img{max-width:100%}
+  p{color:var(--text-muted);line-height:1.7}
+  ul{list-style:none;margin:0;padding:0}
+
+  #particles-js{position:fixed;inset:0;z-index:-1}
+
+  .skip-link{position:fixed;top:-60px;left:14px;z-index:100001;background:var(--gold);color:#181818!important;
+    font-weight:800;font-size:.85rem;padding:10px 18px;border-radius:10px;transition:top .2s ease}
+  .skip-link:focus{top:14px;outline:2px solid #fff;outline-offset:2px}
+
+  .nav-transition{position:fixed;inset:0;background:#000;z-index:999999;
+    opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .nav-transition.show{opacity:1;pointer-events:auto}
+
+  /* Custom cursor (fine pointers only via JS) */
+  .cursor-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);
+    position:fixed;pointer-events:none;z-index:999998;transform:translate(-50%,-50%);
+    opacity:0;transition:width .2s,height .2s,background .2s,opacity .2s}
+  .cursor-ring{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,194,0,.5);
+    position:fixed;pointer-events:none;z-index:999997;transform:translate(-50%,-50%);
+    opacity:0;transition:width .2s,height .2s,border-color .2s,opacity .2s}
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+  .cursor-dot.hovered{width:12px;height:12px;background:#fff}
+  .cursor-ring.hovered{width:48px;height:48px;border-color:var(--gold)}
+
+  /* ── HERO SECTION ── */
+  .sc-hero{position:relative;padding:48px 0 38px;overflow:hidden;z-index:2}
+  .sc-hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:40px;align-items:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,194,0,.1);color:var(--gold);font-weight:700;font-size:.8rem;
+    border:1px solid rgba(255,194,0,.3);border-radius:50px;padding:6px 16px;margin-bottom:16px;letter-spacing:.6px}
+  .hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulseDot 1.6s ease-in-out infinite}
+  @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
+  .sc-hero h1{font-size:clamp(2.1rem,4.9vw,3.75rem);font-weight:900;letter-spacing:-1.8px;line-height:1.06;margin-bottom:14px}
+  .sc-hero h1 span{color:var(--gold)}
+  .sc-hero-sub{font-size:.98rem;color:var(--text-muted);max-width:520px;margin-bottom:24px}
+  .sc-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .sc-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;
+    font-weight:700;font-size:.86rem;border:1.5px solid var(--gold);cursor:pointer;font-family:var(--font)}
+  .sc-btn-solid{color:#181818}
+  .sc-btn-solid:hover{color:var(--gold)!important}
+  .sc-btn-outline{color:var(--gold)}
+  .sc-btn-outline:hover{color:#181818!important}
+  .sc-hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+  .sc-stat-num{font-size:1.9rem;font-weight:900;color:var(--gold);line-height:1}
+  .sc-stat-lbl{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-top:4px}
+
+  /* Pure stacked image carousel in hero */
+  .hc-shell{position:relative;width:100%;max-width:600px;margin-left:auto;user-select:none}
+  .hc-stage{position:relative;perspective:1200px;padding:0 36px 22px 0;touch-action:pan-y}
+  .hc-track{position:relative;display:grid;align-items:center}
+  .hc-card{grid-area:1/1;align-self:center;border-radius:16px;overflow:hidden;background:#07070a;
+    border:1.5px solid rgba(255,194,0,.22);cursor:pointer;
+    transform-origin:center bottom;
+    transition:transform .42s var(--ease),opacity .32s ease,border-color .25s ease;
+    opacity:0;pointer-events:none;z-index:1;transform:translate3d(-36px,12px,-60px) scale(.92)}
+  .hc-card.is-prev{opacity:0;pointer-events:none;z-index:1;transform:translate3d(-40px,10px,-70px) scale(.92)}
+  .hc-card.is-active{opacity:1;pointer-events:auto;z-index:4;border-color:rgba(255,194,0,.52);
+    transform:translate3d(0,0,0) scale(1)}
+  .hc-card.is-next-1{opacity:.72;pointer-events:auto;z-index:3;
+    transform:translate3d(18px,11px,-45px) scale(.96)}
+  .hc-card.is-next-2{opacity:.38;pointer-events:auto;z-index:2;
+    transform:translate3d(36px,22px,-90px) scale(.92)}
+  .hc-card img{width:100%;height:auto;display:block;transition:transform .42s var(--ease)}
+  .hc-card.is-active:hover img{transform:scale(1.03)}
+
+  /* ── STICKY CONTROLS: SEARCH + META FILTERS + VIEW MODES ── */
+  .sc-toolbar{position:sticky;top:0;z-index:500;
+    background:rgba(4,4,4,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-top:1px solid rgba(255,194,0,.1);border-bottom:1px solid rgba(255,194,0,.14);padding:12px 0}
+  .sc-toolbar-inner{display:flex;flex-direction:column;gap:10px}
+  .sc-top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sc-search-wrap{position:relative;flex:1;min-width:210px;max-width:340px}
+  .sc-search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(255,194,0,.55);font-size:.85rem;pointer-events:none}
+  .sc-search{width:100%;padding:9px 52px 9px 38px;border-radius:999px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,194,0,.22);color:#fff;
+    font-family:var(--font);font-size:.86rem;outline:none;transition:border-color .25s}
+  .sc-search::placeholder{color:rgba(255,255,255,.35)}
+  .sc-search:focus{border-color:var(--gold)}
+  .sc-search-kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    font-size:.62rem;font-family:monospace;padding:2px 6px;border-radius:4px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.45);pointer-events:none}
+  .sc-search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;border:none;background:rgba(255,194,0,.2);color:var(--gold);
+    display:none;align-items:center;justify-content:center;font-size:.7rem;cursor:pointer}
+  .sc-search-clear.show{display:flex}
+
+  .sc-mode-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .sc-mode-btn,.sc-pill{display:inline-flex;align-items:center;gap:6px;
+    padding:7px 14px;border-radius:999px;font-size:.76rem;font-weight:700;cursor:pointer;
+    font-family:var(--font);border:1.5px solid rgba(255,194,0,.22);color:rgba(255,255,255,.72);
+    white-space:nowrap;user-select:none}
+  .sc-mode-btn:hover,.sc-pill:hover{border-color:var(--gold);color:#fff}
+  .sc-mode-btn.active,.sc-pill.active{
+    background:var(--gold)!important;background-image:none!important;border-color:var(--gold);color:#181818!important}
+  .sc-count{margin-left:auto;font-size:.78rem;color:var(--text-muted);white-space:nowrap}
+  .sc-count b{color:var(--gold)}
+
+  .sc-scroll-row{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+  .sc-scroll-row::-webkit-scrollbar{display:none}
+  .sc-row-label{font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(255,194,0,.68);white-space:nowrap;margin-right:4px;flex-shrink:0}
+  .sc-pill{padding:5px 13px;font-size:.74rem}
+  .sc-pill-count{font-family:monospace;font-size:.66rem;opacity:.7}
+
+  /* ── MAIN WORKSPACE STAGE ── */
+  .sc-stage-section{padding:34px 0 80px;position:relative;z-index:2;min-height:60vh}
+  .sc-view{display:none}
+  .sc-view.active{display:block;animation:viewFade .35s var(--ease)}
+  @keyframes viewFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ── VIEW 1: SIMPLE FULL-IMAGE CARDS GRID ── */
+  .sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px;align-items:start}
+  .sc-card{position:relative;border-radius:14px;padding:0;overflow:hidden;
+    background:#0c0c0f;border:1.5px solid rgba(255,194,0,.14);
+    display:flex;flex-direction:column;
+    transition:border-color .28s ease;
+    animation:cardPop .4s var(--ease) both;animation-delay:var(--stagger,0ms)}
+  @keyframes cardPop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .sc-card:hover{border-color:rgba(255,194,0,.48)}
+
+  /* Flush full-width container showing 100% of the screenshot + gentle hover zoom */
+  .sc-media{position:relative;width:100%;overflow:hidden;
+    background:#070709;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
+  .sc-media img{width:100%;height:auto;display:block;
+    transition:transform .38s var(--ease)}
+  .sc-card:hover .sc-media:not(.is-fullscroll) img{transform:scale(1.05)}
+  .sc-media.is-fullscroll{aspect-ratio:16/9;container-type:size}
+  .sc-media.is-fullscroll img{will-change:transform;transition:none;animation:scFullPageScroll 15s ease-in-out infinite}
+  .sc-card:hover .sc-media.is-fullscroll img,.cf-slide:hover .sc-media.is-fullscroll img,.sc-media.is-fullscroll.is-offscreen img{animation-play-state:paused}
+  @keyframes scFullPageScroll{
+    0%,8%{transform:translateY(0)}
+    62%,72%{transform:translateY(calc(-100% + 100cqh))}
+    92%,100%{transform:translateY(0)}
+  }
+  .sc-media.is-slides{aspect-ratio:16/9}
+  .sc-media.is-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity .42s var(--ease);pointer-events:none}
+  .sc-media.is-slides.is-scrubbing img{transition:opacity .14s ease}
+  .sc-media.is-slides img.is-prev{opacity:1;z-index:1;transition:none}
+  .sc-media.is-slides img.is-active{opacity:1;z-index:2}
+  .sc-card:hover .sc-media.is-slides img{transform:none}
+
+  /* Card Body */
+  .sc-card-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .sc-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .sc-card-title{font-size:.98rem;font-weight:800;line-height:1.25;margin:0;color:#fff}
+  .sc-meta-list{display:flex;flex-wrap:wrap;gap:5px}
+  .sc-meta-chip{font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:999px;
+    border:1px solid rgba(255,194,0,.22);color:rgba(255,255,255,.78);cursor:pointer;font-family:var(--font)}
+  .sc-meta-chip:hover{border-color:var(--gold);color:#181818!important}
+  .sc-card-foot{margin-top:2px;display:flex;align-items:center;gap:8px}
+  .sc-link-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:7px 12px;border-radius:10px;font-size:.78rem;font-weight:700;border:1.5px solid var(--gold);color:var(--gold)}
+  .sc-link-btn:hover{color:#181818!important}
+  .sc-preview-btn{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(255,194,0,.28);
+    color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;cursor:pointer;flex-shrink:0}
+  .sc-preview-btn:hover{border-color:var(--gold);color:#181818!important}
+
+  /* ── VIEW 2: 3D COVERFLOW STAGE ── */
+  .cf-stage-wrap{position:relative;padding:24px 0 18px;overflow:hidden}
+  .cf-viewport{position:relative;height:400px;perspective:1300px;display:flex;align-items:center;justify-content:center;user-select:none}
+  .cf-slide{position:absolute;width:360px;max-width:86vw;border-radius:14px;padding:0;overflow:hidden;
+    background:#0c0c0f;border:1.5px solid rgba(255,194,0,.2);
+    transition:transform .5s var(--ease),opacity .4s ease,border-color .3s;
+    cursor:pointer}
+  .cf-slide.is-center{border-color:var(--gold);z-index:20}
+  .cf-slide:hover .sc-media:not(.is-fullscroll) img{transform:scale(1.05)}
+  .cf-body{padding:10px 12px 12px}
+  .cf-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+  .cf-nav{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,194,0,.35);
+    color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem}
+  .cf-nav:hover{border-color:var(--gold);color:#181818!important}
+  .cf-indicator{font-family:monospace;font-size:.82rem;color:var(--text-muted);min-width:84px;text-align:center}
+  .cf-indicator b{color:var(--gold)}
+
+  /* ── VIEW 3: BENTO WALL ── */
+  .kb-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:16px}
+  .kb-tile{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid rgba(255,194,0,.16);
+    background:#09090c;cursor:pointer;transition:border-color .3s ease}
+  .kb-tile.kb-wide{grid-column:span 2}
+  .kb-tile.kb-tall{grid-row:span 2}
+  .kb-tile.kb-hero{grid-column:span 2;grid-row:span 2}
+  .kb-tile:hover{border-color:rgba(255,194,0,.55)}
+  .kb-bg-media{position:absolute;inset:0;overflow:hidden;background:#070709}
+  .kb-bg-media img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;
+    transition:transform .42s var(--ease)}
+  .kb-tile:hover .kb-bg-media img{transform:scale(1.05)}
+  .kb-over{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;
+    background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.86) 88%,rgba(0,0,0,.96) 100%)}
+  .kb-name{font-size:1rem;font-weight:800;color:#fff;margin-bottom:6px}
+  .kb-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .kb-tags{display:flex;gap:5px;flex-wrap:wrap}
+  .kb-tag{font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:rgba(255,194,0,.14);border:1px solid rgba(255,194,0,.3);color:var(--gold)}
+  .kb-go{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);
+    display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0}
+  .kb-go:hover{color:#181818!important}
+
+  /* ── VIEW 4: DUAL ORBIT MARQUEE ── */
+  .orb-wrap{display:flex;flex-direction:column;gap:22px;overflow:hidden;padding:10px 0}
+  .orb-row{position:relative;overflow:hidden;padding:8px 0}
+  .orb-row::before,.orb-row::after{content:'';position:absolute;top:0;bottom:0;width:70px;z-index:4;pointer-events:none}
+  .orb-row::before{left:0;background:linear-gradient(to right,#000,transparent)}
+  .orb-row::after{right:0;background:linear-gradient(to left,#000,transparent)}
+  .orb-track{display:flex;gap:18px;width:max-content}
+  .orb-track.ltr{animation:orbLtr 44s linear infinite}
+  .orb-track.rtl{animation:orbRtl 48s linear infinite}
+  .orb-row:hover .orb-track{animation-play-state:paused}
+  @keyframes orbLtr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  @keyframes orbRtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .orb-item{flex:0 0 260px;background:#0c0c0f;border:1.5px solid rgba(255,194,0,.16);
+    border-radius:14px;padding:0;overflow:hidden;cursor:pointer;transition:border-color .3s}
+  .orb-item:hover{border-color:rgba(255,194,0,.55)}
+  .orb-item:hover .sc-media:not(.is-fullscroll) img{transform:scale(1.05)}
+  .orb-body{padding:8px 10px 10px}
+  .orb-item-title{font-size:.88rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .orb-item-meta{font-size:.66rem;color:var(--gold);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ── EMPTY STATE ── */
+  .sc-empty{display:none;text-align:center;padding:70px 20px;border:1px dashed rgba(255,194,0,.25);border-radius:24px;
+    background:rgba(255,255,255,.02)}
+  .sc-empty.show{display:block}
+  .sc-empty i{font-size:2.6rem;color:rgba(255,194,0,.35);margin-bottom:12px}
+  .sc-empty h3{font-size:1.25rem;font-weight:800;margin-bottom:8px}
+
+  /* ── LIGHTBOX INSPECTOR MODAL ── */
+  .sc-modal-overlay{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;
+    padding:18px;opacity:0;pointer-events:none;transition:opacity .28s ease}
+  .sc-modal-overlay.open{opacity:1;pointer-events:auto}
+  .sc-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(8px)}
+  .sc-modal-box{position:relative;z-index:1;width:100%;max-width:900px;max-height:90vh;overflow-y:auto;
+    background:#0b0b0e;border:1.5px solid rgba(255,194,0,.3);border-radius:20px;padding:22px;
+    transform:scale(.96);transition:transform .28s var(--ease)}
+  .sc-modal-overlay.open .sc-modal-box{transform:scale(1)}
+  .sc-modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .sc-modal-title{font-size:1.3rem;font-weight:900;color:#fff;margin:0}
+  .sc-modal-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+    color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+  .sc-modal-close:hover{border-color:var(--gold);color:var(--gold)}
+  .sc-modal-media{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);
+    background:#050507;display:flex;align-items:center;justify-content:center;max-height:58vh;margin-bottom:16px;padding:0}
+  .sc-modal-media img{max-width:100%;max-height:58vh;object-fit:contain;display:block}
+  .sc-modal-media.is-fullscroll{display:block;overflow-y:auto;max-height:60vh}
+  .sc-modal-media.is-fullscroll img{width:100%;height:auto;max-height:none}
+  .sc-modal-slides{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-4px 0 14px}
+  .sc-modal-slides.show{display:flex}
+  .sc-modal-slide-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1}
+  .sc-slide-tab{font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.78);cursor:pointer;background:transparent;transition:border-color .22s ease,color .22s ease,background-color .22s ease}
+  .sc-slide-tab:hover{border-color:rgba(255,194,0,.45);color:var(--gold)}
+  .sc-slide-tab.active{background:var(--gold);color:#111;border-color:var(--gold)}
+  .sc-modal-slide-step{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+  .sc-slide-count{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.58);min-width:44px;text-align:center}
+  .sc-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+  .sc-modal-nav{display:flex;gap:8px}
+
+  /* ── FOOTER & FLOATING CONTROLS ── */
+  .site-footer{background:rgba(18,18,18,.62);backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(255,194,0,.18);
+    padding:36px 0 24px;text-align:center;position:relative;z-index:2}
+  .footer-socials a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
+    border-radius:50%;color:var(--gold);font-size:1.2rem;border:2px solid rgba(255,194,0,.3);margin:0 5px 12px}
+  .footer-socials a:hover{color:var(--gold)!important;border-color:var(--gold)}
+  .footer-tagline{color:var(--text-muted);font-size:.92rem;margin:8px 0 4px}
+  .footer-credit{color:rgba(255,255,255,.5);font-size:.85rem}
+  .footer-credit a{color:var(--gold)}
+
+  .scroll-top-btn{position:fixed;bottom:28px;right:28px;width:50px;height:50px;border-radius:50%;
+    color:#181818;display:flex;align-items:center;justify-content:center;font-size:1.2rem;z-index:9998;
+    opacity:0;pointer-events:none;border:2px solid var(--gold);cursor:pointer}
+  .scroll-top-btn.show{opacity:1;pointer-events:auto}
+  .scroll-top-btn:hover{color:var(--gold)}
+  .mobile-bottom-tab{display:none}
+
+  /* ── RESPONSIVE: TABLET & MOBILE ── */
+  @media(max-width:991px){
+    .sc-hero-grid{grid-template-columns:1fr;text-align:center}
+    .sc-hero-sub,.sc-hero-actions,.sc-hero-stats{justify-content:center;margin-left:auto;margin-right:auto}
+    .hc-shell{margin:0 auto;max-width:560px}
+    .hc-stage{padding:0 22px 16px 0}
+    .kb-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+    .kb-tile.kb-wide,.kb-tile.kb-hero{grid-column:span 2}
+    .kb-tile.kb-tall,.kb-tile.kb-hero{grid-row:span 1}
+    .mobile-bottom-tab{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));
+      z-index:9997;display:flex;justify-content:center;pointer-events:none;gap:8px}
+    .mobile-bottom-tab-link{pointer-events:auto;flex:1;display:flex;align-items:center;gap:8px;justify-content:center;
+      padding:12px 16px;border-radius:18px;border:1px solid rgba(255,194,0,.18);
+      backdrop-filter:blur(18px);color:rgba(255,255,255,.88)!important;font-weight:700;font-size:.88rem}
+    .mobile-bottom-tab-link i{color:var(--gold)}
+    .mobile-bottom-tab-link:hover{border-color:rgba(255,194,0,.35);color:var(--gold)!important}
+    .scroll-top-btn{bottom:calc(78px + env(safe-area-inset-bottom))}
+  }
+  @media(max-width:768px){
+    body{padding-top:0;padding-bottom:84px}
+    .sc-toolbar{top:0;padding:10px 0}
+    .sc-search-wrap{max-width:none;width:100%}
+    .sc-count{margin-left:0}
+    .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .sc-card{padding:0;border-radius:12px}
+    .sc-card-body{padding:9px 10px 10px;gap:6px}
+    .sc-card-title{font-size:.88rem}
+    .cf-viewport{height:360px}
+    .cf-slide{width:280px;padding:0}
+    .sc-modal-box{padding:16px;border-radius:16px}
+  }
+  @media(max-width:480px){
+    .sc-grid{grid-template-columns:1fr;gap:16px}
+    .sc-hero{padding:28px 0 24px}
+    .hc-stage{padding:0 12px 12px 0}
+    .hc-card.is-next-1{transform:translate3d(8px,7px,-30px) scale(.97)}
+    .hc-card.is-next-2{transform:translate3d(14px,12px,-60px) scale(.94)}
+    .kb-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+    .kb-tile.kb-wide,.kb-tile.kb-hero{grid-column:span 1}
+    .sc-search-kbd{display:none}
+  }
+
+  /* Disable custom cursor on touch devices */
+  @media(pointer:coarse){
+    .cursor-dot,.cursor-ring{display:none!important}
+  }
+
+  /* ═══ LEFT-TO-RIGHT COLOR FILL HOVER EFFECT (no hover shadow/glow) ═══ */
+  .sc-btn-solid,.sc-btn-outline,.sc-mode-btn,
+  .sc-pill,.sc-meta-chip,.sc-link-btn,.sc-preview-btn,.cf-nav,.kb-go,.sc-modal-close,
+  .footer-socials a,.scroll-top-btn,.mobile-bottom-tab-link{
+    --fill-rest:transparent;
+    --fill-hover:var(--gold);
+    background-color:transparent;
+    background-image:linear-gradient(90deg,var(--fill-hover) 50%,var(--fill-rest) 50%);
+    background-size:202% 100%;
+    background-position:100% 0;
+    background-repeat:no-repeat;
+    background-origin:padding-box;
+    background-clip:padding-box;
+    transition:opacity .32s ease,border-color .3s ease,color .3s ease,background-position .38s var(--ease);
+  }
+  .sc-btn-solid,.scroll-top-btn{--fill-rest:var(--gold);--fill-hover:#181818}
+  .sc-mode-btn,.sc-pill{--fill-hover:rgba(255,194,0,.12)}
+  .sc-meta-chip{--fill-rest:rgba(255,255,255,.04)}
+  .sc-preview-btn{--fill-rest:rgba(255,194,0,.08)}
+  .cf-nav,.kb-go{--fill-rest:rgba(255,194,0,.1)}
+  .sc-modal-close{--fill-rest:rgba(255,255,255,.06);--fill-hover:rgba(255,194,0,.16)}
+  .footer-socials a{--fill-hover:rgba(255,194,0,.12)}
+  .mobile-bottom-tab-link{--fill-rest:rgba(18,18,18,.8);--fill-hover:rgba(255,194,0,.12)}
+
+  .sc-btn-solid:hover,.sc-btn-outline:hover,
+  .sc-mode-btn:hover,.sc-pill:hover,.sc-meta-chip:hover,.sc-link-btn:hover,
+  .sc-preview-btn:hover,.cf-nav:hover,.kb-go:hover,.sc-modal-close:hover,.footer-socials a:hover,
+  .scroll-top-btn:hover,.mobile-bottom-tab-link:hover{
+    background-position:0 0;
+  }
+
+  @supports (-webkit-background-clip:text) or (background-clip:text){
+    .sc-card-title{
+      background-image:linear-gradient(90deg,var(--gold) 50%,#fff 50%);
+      background-size:202% 100%;
+      background-position:100% 0;
+      background-repeat:no-repeat;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      transition:background-position .38s var(--ease);
+    }
+    .sc-card:hover .sc-card-title{background-position:0 0}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .cursor-dot,.cursor-ring{display:none!important}
+  }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to showcase</a>
+<div class="nav-transition" id="navTransition" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div id="particles-js" aria-hidden="true"></div>
+
+<main id="main-content">
+  <section class="sc-hero container">
+    <div class="sc-hero-grid">
+      <div>
+        <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span> VISUAL SHOWCASE &amp; PORTFOLIO</div>
+        <h1>Every Build, <span>In Full View</span></h1>
+        <p class="sc-hero-sub">Portfolio screenshots, client builds, ERP dashboards, and live websites — displayed cleanly in full with instant search, meta filters, 3D stage, bento, and orbit views.</p>
+        <div class="sc-hero-actions">
+          <a href="#showcaseStage" class="sc-btn sc-btn-solid"><i class="fa-solid fa-compass" aria-hidden="true"></i> Explore Gallery</a>
+          <button type="button" class="sc-btn sc-btn-outline" id="heroLiveJump"><i class="fa-solid fa-globe" aria-hidden="true"></i> Live Websites</button>
+        </div>
+        <div class="sc-hero-stats">
+          <div><div class="sc-stat-num" id="statTotal">0</div><div class="sc-stat-lbl">TOTAL VISUALS</div></div>
+          <div><div class="sc-stat-num">4</div><div class="sc-stat-lbl">VIEW MODES</div></div>
+          <div><div class="sc-stat-num" id="statTags">0</div><div class="sc-stat-lbl">META FILTERS</div></div>
+        </div>
+      </div>
+
+      <div class="hc-shell" id="heroCarousel" role="region" aria-roledescription="carousel" aria-label="Featured showcase highlights">
+        <div class="hc-stage" id="hcStage">
+          <div class="hc-track" id="hcTrack"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-toolbar" id="showcaseToolbar" aria-label="Search, filter, and layout controls">
+    <div class="container sc-toolbar-inner">
+      <div class="sc-top-row">
+        <div class="sc-search-wrap">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="scSearch" class="sc-search" placeholder="Search by name, stack, or meta..." aria-label="Search showcase items" />
+          <span class="sc-search-kbd" id="scSearchKbd">/</span>
+          <button type="button" class="sc-search-clear" id="scSearchClear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="sc-mode-group" role="tablist" aria-label="View mode">
+          <button type="button" class="sc-mode-btn active" data-view="mosaic" role="tab" aria-selected="true"><i class="fa-solid fa-grip" aria-hidden="true"></i> Grid</button>
+          <button type="button" class="sc-mode-btn" data-view="coverflow" role="tab" aria-selected="false"><i class="fa-solid fa-cube" aria-hidden="true"></i> 3D Stage</button>
+          <button type="button" class="sc-mode-btn" data-view="bento" role="tab" aria-selected="false"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> Bento</button>
+          <button type="button" class="sc-mode-btn" data-view="orbit" role="tab" aria-selected="false"><i class="fa-solid fa-infinity" aria-hidden="true"></i> Orbit</button>
+        </div>
+
+        <div class="sc-count" aria-live="polite">Showing <b id="scVisibleCount">0</b> of <span id="scTotalCount">0</span></div>
+      </div>
+
+      <div class="sc-scroll-row" id="typeFilterRow" role="tablist" aria-label="Filter by project type"></div>
+      <div class="sc-scroll-row" id="metaFilterRow" role="tablist" aria-label="Filter by meta category"></div>
+    </div>
+  </section>
+
+  <section class="sc-stage-section container" id="showcaseStage">
+    <!-- View 1: Simple Cards Grid -->
+    <div class="sc-view active" id="view-mosaic">
+      <div class="sc-grid" id="scGrid"></div>
+    </div>
+
+    <!-- View 2: 3D Coverflow Stage -->
+    <div class="sc-view" id="view-coverflow">
+      <div class="cf-stage-wrap">
+        <div class="cf-viewport" id="cfViewport"></div>
+        <div class="cf-controls">
+          <button type="button" class="cf-nav" id="cfPrev" aria-label="Previous item"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="cf-indicator"><b id="cfCur">1</b> / <span id="cfTot">1</span></div>
+          <button type="button" class="cf-nav" id="cfNext" aria-label="Next item"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View 3: Bento Wall -->
+    <div class="sc-view" id="view-bento">
+      <div class="kb-grid" id="kbGrid"></div>
+    </div>
+
+    <!-- View 4: Dual Orbit Marquee -->
+    <div class="sc-view" id="view-orbit">
+      <div class="orb-wrap" id="orbWrap"></div>
+    </div>
+
+    <div class="sc-empty" id="scEmpty">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <h3>No matching items found</h3>
+      <p>Try another keyword or clear your active filters.</p>
+      <button type="button" class="sc-btn sc-btn-outline mt-2" id="scResetAll"><i class="fa-solid fa-rotate-left"></i> Show All Items</button>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox Inspector Modal -->
+<div class="sc-modal-overlay" id="scModal" role="dialog" aria-modal="true" aria-labelledby="scModalTitle">
+  <div class="sc-modal-backdrop" id="scModalBackdrop"></div>
+  <div class="sc-modal-box">
+    <div class="sc-modal-top">
+      <h2 class="sc-modal-title" id="scModalTitle">Preview</h2>
+      <button type="button" class="sc-modal-close" id="scModalClose" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="sc-modal-media" id="scModalMedia">
+      <img id="scModalImg" src="" alt="" />
+    </div>
+    <div class="sc-modal-slides" id="scModalSlides"></div>
+    <div class="sc-meta-list mb-3" id="scModalMeta"></div>
+    <div class="sc-modal-foot">
+      <div class="sc-modal-nav">
+        <button type="button" class="cf-nav" id="scModalPrev" aria-label="Previous item"><i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" class="cf-nav" id="scModalNext" aria-label="Next item"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="button" class="sc-btn sc-btn-outline" id="scModalCopy"><i class="fa-solid fa-link"></i> Copy Link</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-solid" id="scModalUrl"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Link</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-socials">
+      <a href="https://api.whatsapp.com/send/?phone=916306008818" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.linkedin.com/in/dharmendra0107/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/dharmendra0107" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:dkmom00@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+    <p class="footer-tagline">Browse live websites, ERP systems, dashboards, and UI/UX builds.</p>
+    <p class="footer-credit">Designed by <a href="https://www.linkedin.com/in/dharmendra0107/" target="_blank" rel="noopener noreferrer">Dharmendra Kumar Yadav</a></p>
+  </div>
+</footer>
+
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<div class="mobile-bottom-tab">
+  <a href="index.html" class="mobile-bottom-tab-link"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="project.html" class="mobile-bottom-tab-link"><i class="fa-solid fa-layer-group"></i> Projects</a>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   HOW TO ADD A NEW ITEM:
+   Just append an object with { name, image, meta: [...], url } below!
+   - `meta` automatically powers both the filter chips and search.
+   - `fullImage` is optional for full-page top-to-bottom auto-scroll cards.
+   - `slides` is optional (`[{ label, src }, ...]`) for multi-screen ERP cards (1.8s crossfade, hover scrub & modal switcher).
+   - `type` is optional ('live', 'demo', 'github', or array); otherwise
+     GitHub links -> Frontend (GitHub Pages), Vercel/demo hosts
+     -> UI/UX Demo, and custom live domains -> Live Website.
+═══════════════════════════════════════════════════════════════════════ */
+var SHOWCASE_ITEMS = [
+  /* ── 69 CLIENT PROJECT SCREENSHOTS (images/project/) ── */
+  { name: 'AAPS World E-Commerce',       image: 'images/project/aapsworld.com.png',          fullImage: 'images/project/aapsworld-com-full.png',     meta: ['Project', 'Client', 'E-Commerce', 'Full Stack'], url: 'https://aapsworld.com/' },
+  { name: 'AAPS World Service Master',   image: 'images/project/aapsworld.in.png',           fullImage: 'images/project/aapsworld-in-full.webp',     meta: ['Project', 'Client', 'Services', 'Full Stack'],   url: 'https://aapsworld.in/' },
+  { name: 'Nigam Air Conditioning',      image: 'images/project/nigam.png',                  fullImage: 'images/project/nigam-full.webp',          meta: ['Project', 'Client', 'Services', 'Frontend'],     url: 'https://nigamairconditioning.com/' },
+  { name: 'Intekhab Orthopaedic Centre', image: 'images/project/fasttrack.png',              fullImage: 'images/project/fasttrack-full.webp',      meta: ['Project', 'Client', 'Healthcare', 'UI/UX'],      url: 'https://drintekhaborthopaedics.com/' },
+  { name: 'Pratap Caters',               image: 'images/project/pratap.png',                 fullImage: 'images/project/pratap-caters-full.webp',    meta: ['Hotel', 'Cafe'],                                 url: 'https://dharmendra0107.github.io/PratapCaters/' },
+  { name: 'SM Racks',                    image: 'images/project/smracks.jpg',                fullImage: 'images/project/smracks-full.webp',          meta: ['Client', 'Business', 'Industrial', 'Web'],       url: 'https://smracks.com/' },
+  { name: 'AS Digital Academy',          image: 'images/project/asdigitalacademy.jpg',       fullImage: 'images/project/asdigitalacademy-full.webp', meta: ['Coaching', 'Education', 'Academy'],              url: 'https://asdigitalacademy.online/' },
+  { name: 'Exam Prep',                   image: 'images/project/examprep-portal.jpg',        meta: ['Coaching', 'Education', 'Exam', 'Portal'],          url: 'https://examprep.asdigitalacademy.online/' },
+  { name: 'Dr Anoop',                    image: 'images/project/dranoop.jpg',                fullImage: 'images/project/dranoop-full.webp',          meta: ['Clinic', 'Medical', 'Hospital', 'Healthcare'],   url: 'https://dranoop.asdigitalacademy.online/' },
+  { name: 'Hospital Website',            image: 'images/project/hospital-website.jpg',       fullImage: 'images/project/hospital-index-full.webp',   meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/' },
+  { name: 'Hospital Website II',         image: 'images/project/hospital-website-2.jpg',     fullImage: 'images/project/hospital-index1-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index1.html' },
+  { name: 'Hospital Website 2',          image: 'images/project/hospital-index2.png',        fullImage: 'images/project/hospital-index2-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index2.html' },
+  { name: 'Hospital Website 3',          image: 'images/project/hospital-index3.png',        fullImage: 'images/project/hospital-index3-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index3.html' },
+  { name: 'Hospital Website 4',          image: 'images/project/hospital-index4.png',        fullImage: 'images/project/hospital-index4-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index4.html' },
+  { name: 'Hospital Website 5',          image: 'images/project/hospital-index5.png',        fullImage: 'images/project/hospital-index5-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index5.html' },
+  { name: 'Hospital Website 6',          image: 'images/project/hospital-index6.png',        fullImage: 'images/project/hospital-index6-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index6.html' },
+  { name: 'Hospital Website 7',          image: 'images/project/hospital-index7.png',        fullImage: 'images/project/hospital-index7-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index7.html' },
+  { name: 'Hospital Website 8',          image: 'images/project/hospital-index8.png',        fullImage: 'images/project/hospital-index8-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index8.html' },
+  { name: 'Hospital Website 9',          image: 'images/project/hospital-index9.png',        fullImage: 'images/project/hospital-index9-full.webp',  meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index9.html' },
+  { name: 'Hospital Website 10',         image: 'images/project/hospital-index10.png',       fullImage: 'images/project/hospital-index10-full.webp', meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index10.html' },
+  { name: 'Hospital Website 11',         image: 'images/project/hospital-index11.png',       fullImage: 'images/project/hospital-index11-full.webp', meta: ['Hospital', 'Medical', 'Healthcare', 'Clinic'],   url: 'https://codecloud-labs.github.io/hospital_websites/index11.html' },
+  { name: 'Hospital Management ERP',     image: 'images/project/hospital-admin.webp',         slides: [
+      { label: 'Super Admin',  src: 'images/project/hospital-admin.webp' },
+      { label: 'Doctor Rx',    src: 'images/project/hospital-doctor.webp' },
+      { label: 'Receptionist', src: 'images/project/hospital-reception.webp' },
+      { label: 'Beds & Wards', src: 'images/project/hospital-nurse.webp' },
+      { label: 'Pharmacy',     src: 'images/project/hospital-pharmacist.webp' },
+      { label: 'Role Login',   src: 'images/project/hospital-login.webp' }
+    ], meta: ['Hospital-ERP', 'ERP', 'Hospital', 'Healthcare'],    url: 'https://codecloud-labs.github.io/hospital_management_ERP/' },
+  { name: 'Gym Multiple Branch ERP',     image: 'images/project/ironcore-admin.webp',         slides: [
+      { label: 'Super Admin',   src: 'images/project/ironcore-admin.webp' },
+      { label: 'Branch Mgr',    src: 'images/project/ironcore-branch.webp' },
+      { label: 'Reception',     src: 'images/project/ironcore-reception.webp' },
+      { label: 'Trainer',       src: 'images/project/ironcore-trainer.webp' },
+      { label: 'Member Portal', src: 'images/project/ironcore-member.webp' },
+      { label: 'Login',         src: 'images/project/ironcore-login.webp' }
+    ], meta: ['Gym-ERP', 'ERP', 'Gym', 'Fitness'],                 url: 'https://codecloud-labs.github.io/IronCoreERP-MultipleBranches/' },
+  { name: 'Sai Racks Website',           image: 'images/project/sai-racks.jpg',              fullImage: 'images/project/sai-racks-full.webp',        meta: ['Client', 'Business', 'Industrial', 'Web'],       url: 'https://codecloud-labs.github.io/sai-storage-systems-website/' },
+  { name: 'Rack Website',                image: 'images/project/rack-index.png',             fullImage: 'images/project/rack-index-full.webp',       meta: ['Rack Website', 'E-Commerce', 'Showcase', 'Products'], url: 'https://codecloud-labs.github.io/Racks_and_Machineray_website/' },
+  { name: 'Rack Website 1',              image: 'images/project/rack-index1.png',            fullImage: 'images/project/rack-index1-full.webp',      meta: ['Rack Website', 'E-Commerce', 'Showcase', 'Products'], url: 'https://codecloud-labs.github.io/Racks_and_Machineray_website/index1.html' },
+  { name: 'Rack Website 2',              image: 'images/project/rack-index2.png',            fullImage: 'images/project/rack-index2-full.webp',      meta: ['Rack Website', 'E-Commerce', 'Showcase', 'Products'], url: 'https://codecloud-labs.github.io/Racks_and_Machineray_website/index2.html' },
+  { name: 'Rack Website 3',              image: 'images/project/rack-index3.png',            fullImage: 'images/project/rack-index3-full.webp',        meta: ['Rack Website', 'E-Commerce', 'Showcase', 'Products'], url: 'https://codecloud-labs.github.io/Racks_and_Machineray_website/index3.html' },
+  { name: 'Rack Website 4',              image: 'images/project/rack-index4.png',            fullImage: 'images/project/rack-index4-full.webp',        meta: ['Rack Website', 'E-Commerce', 'Showcase', 'Products'], url: 'https://codecloud-labs.github.io/Racks_and_Machineray_website/index4.html' },
+  { name: 'Rack Website 5',              image: 'images/project/rack-index5.png',            fullImage: 'images/project/rack-index5-full.webp',        meta: ['Rack Website', 'E-Commerce', 'Showcase', 'Products'], url: 'https://codecloud-labs.github.io/Racks_and_Machineray_website/index5.html' },
+  { name: 'Rack Website 6',              image: 'images/project/rack-index6.png',            fullImage: 'images/project/rack-index6-full.webp',        meta: ['Rack Website', 'E-Commerce', 'Showcase', 'Products'], url: 'https://codecloud-labs.github.io/Racks_and_Machineray_website/index6.html' },
+  { name: 'STRYDE E-Commerce',           image: 'images/project/ecom-index.png',             fullImage: 'images/project/ecom-index-full.webp',         meta: ['E-Commerce', 'Shopping', 'Store', 'Selling'],         url: 'https://codecloud-labs.github.io/E_Commerce_website/' },
+  { name: 'STRYDE Dark Store',           image: 'images/project/ecom-index2.png',            fullImage: 'images/project/ecom-index2-full.webp',        meta: ['E-Commerce', 'Shopping', 'Store', 'Selling'],         url: 'https://codecloud-labs.github.io/E_Commerce_website/index2.html' },
+  { name: 'THREDZ Apparel Store',        image: 'images/project/ecom-index3.png',            fullImage: 'images/project/ecom-index3-full.webp',        meta: ['E-Commerce', 'Shopping', 'Store', 'Selling'],         url: 'https://codecloud-labs.github.io/E_Commerce_website/index3.html' },
+  { name: 'THREDZ Product Page',         image: 'images/project/ecom-index4.png',            fullImage: 'images/project/ecom-index4-full.webp',        meta: ['E-Commerce', 'Shopping', 'Store', 'Selling'],         url: 'https://codecloud-labs.github.io/E_Commerce_website/index4.html' },
+  { name: 'Drip — Artisan Gelato & Café',    image: 'images/project/icecream-index.png',         fullImage: 'images/project/icecream-index-full.webp',     meta: ['Ice Cream', 'Cafe', 'Gelato', 'Dessert', 'Food', 'UI/UX'],         url: 'https://codecloud-labs.github.io/Ice_Creame_Website/' },
+  { name: 'Scoopery — Gelato & Café',        image: 'images/project/icecream-index2.png',        fullImage: 'images/project/icecream-index2-full.webp',    meta: ['Ice Cream', 'Cafe', 'Gelato', 'Dessert', 'Food', 'Parlour'],       url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index2.html' },
+  { name: 'Velato — Artisan Gelateria',      image: 'images/project/icecream-index3.png',        fullImage: 'images/project/icecream-index3-full.webp',    meta: ['Ice Cream', 'Cafe', 'Gelato', 'Dessert', 'Luxury', 'UI/UX'],       url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index3.html' },
+  { name: 'Velvet Scoop — Table Reservation', image: 'images/project/icecream-index4.png',       fullImage: 'images/project/icecream-index4-full.webp',    meta: ['Ice Cream', 'Cafe', 'Dessert', 'Booking', 'Restaurant', 'Food'],   url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index4.html' },
+  { name: 'Velvet Scoop — Café Lounge',      image: 'images/project/icecream-index5.png',        fullImage: 'images/project/icecream-index5-full.webp',    meta: ['Ice Cream', 'Cafe', 'Coffee', 'Dessert', 'Hospitality', 'Food'],   url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index5.html' },
+  { name: 'Velvet Scoop — Café Interior',    image: 'images/project/icecream-index6.png',        fullImage: 'images/project/icecream-index6-full.webp',    meta: ['Ice Cream', 'Cafe', 'Coffee', 'Dessert', 'Restaurant', 'Food'],    url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index6.html' },
+  { name: 'Frost & Bloom — Parlor & Café',   image: 'images/project/icecream-index7.png',        fullImage: 'images/project/icecream-index7-full.webp',    meta: ['Ice Cream', 'Cafe', 'Parlour', 'Dessert', 'Food', 'Bakery'],       url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index7.html' },
+  { name: 'Frost & Bloom — Table Booking',   image: 'images/project/icecream-index8.png',        fullImage: 'images/project/icecream-index8-full.webp',    meta: ['Ice Cream', 'Cafe', 'Parlour', 'Booking', 'Dessert', 'Food'],      url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index8.html' },
+  { name: 'Scoops & Swirls — Parlor & Café', image: 'images/project/icecream-index9.png',        fullImage: 'images/project/icecream-index9-full.webp',    meta: ['Ice Cream', 'Cafe', 'Parlour', 'Dessert', 'Food', 'UI/UX'],        url: 'https://codecloud-labs.github.io/Ice_Creame_Website/index9.html' },
+  { name: 'Meridian IT Institute ERP',       image: 'images/project/meridian-it-admin.webp',      slides: [
+      { label: 'Admin CRM',  src: 'images/project/meridian-it-admin.webp' },
+      { label: 'Telecaller', src: 'images/project/meridian-it-telecaller.webp' },
+      { label: 'Trainer',    src: 'images/project/meridian-it-trainer.webp' },
+      { label: 'Analytics',  src: 'images/project/meridian-it-analytics.webp' },
+      { label: 'Login',      src: 'images/project/meridian-it-login.webp' }
+    ], meta: ['ERP', 'Education', 'Dashboard', 'EdTech', 'MIS', 'Institute'],     url: 'https://codecloud-labs.github.io/Meridian_-IT_training_institute_ERP/' },
+  { name: 'APEX Fitness Gym ERP',            image: 'images/project/apex-gym-admin.webp',         slides: [
+      { label: 'Admin',         src: 'images/project/apex-gym-admin.webp' },
+      { label: 'Trainer',       src: 'images/project/apex-gym-trainer.webp' },
+      { label: 'Reception',     src: 'images/project/apex-gym-reception.webp' },
+      { label: 'Finance',       src: 'images/project/apex-gym-finance.webp' },
+      { label: 'HR Manager',    src: 'images/project/apex-gym-hr.webp' },
+      { label: 'Member Portal', src: 'images/project/apex-gym-member.webp' },
+      { label: 'Login',         src: 'images/project/apex-gym-login.webp' }
+    ], meta: ['Gym-ERP', 'ERP', 'Dashboard', 'Gym', 'Fitness'],                   url: 'https://codecloud-labs.github.io/apex_GyM_ERP_Complete_System/' },
+  { name: 'WebSkillPro — 3D Agency Landing',     image: 'images/project/webskillpro-index.png',      fullImage: 'images/project/webskillpro-index-full.webp',  meta: ['IT Company', 'Software Agency', 'Web Development', 'Frontend', 'UI/UX', 'Portfolio'], url: 'https://codecloud-labs.github.io/WebSkillPro_Website/' },
+  { name: 'WebSkillPro — Split Digital Studio',  image: 'images/project/webskillpro-index2.png',     fullImage: 'images/project/webskillpro-index2-full.webp', meta: ['IT Company', 'Digital Studio', 'Web Development', 'Frontend', 'UI/UX', 'Agency'],     url: 'https://codecloud-labs.github.io/WebSkillPro_Website/index2.html' },
+  { name: 'WebSkillPro — Dark Studio Edition',   image: 'images/project/webskillpro-index3.png',     fullImage: 'images/project/webskillpro-index3-full.webp', meta: ['IT Company', 'Digital Studio', 'Web Development', 'Frontend', 'UI/UX', 'Agency'],     url: 'https://codecloud-labs.github.io/WebSkillPro_Website/index3.html' },
+  { name: 'WebSkillPro — Radiant Craft Light',   image: 'images/project/webskillpro-index4.png',     fullImage: 'images/project/webskillpro-index4-full.webp', meta: ['IT Company', 'Software Agency', 'Frontend', 'UI/UX', 'Web Development', 'SaaS'],      url: 'https://codecloud-labs.github.io/WebSkillPro_Website/index4.html' },
+  { name: 'WebSkillPro — Editorial Light Grid',  image: 'images/project/webskillpro-index5.png',     fullImage: 'images/project/webskillpro-index5-full.webp', meta: ['IT Company', 'Software Agency', 'Frontend', 'UI/UX', 'Web Development', 'Portfolio'], url: 'https://codecloud-labs.github.io/WebSkillPro_Website/index5.html' },
+  { name: 'WebSkillPro — Developer Backdrop',    image: 'images/project/webskillpro-index6.png',     fullImage: 'images/project/webskillpro-index6-full.webp', meta: ['IT Company', 'Digital Studio', 'Frontend', 'UI/UX', 'Full Stack', 'Agency'],          url: 'https://codecloud-labs.github.io/WebSkillPro_Website/index6.html' },
+  { name: 'WebSkillPro — Growth Console Agency', image: 'images/project/webskillpro-index7.png',     fullImage: 'images/project/webskillpro-index7-full.webp', meta: ['IT Company', 'Software Agency', 'Dashboard', 'Web Development', 'SaaS', 'UI/UX'],     url: 'https://codecloud-labs.github.io/WebSkillPro_Website/index7.html' },
+  { name: 'WebSkillPro — Editorial Agency',      image: 'images/project/webskillpro-index8.png',     fullImage: 'images/project/webskillpro-index8-full.webp', meta: ['IT Company', 'Software Agency', 'Web Development', 'Frontend', 'Agency', 'UI/UX'],    url: 'https://codecloud-labs.github.io/WebSkillPro_Website/index8.html' },
+  { name: 'DigiMastery — Emerald Institute',     image: 'images/project/digimastery-index.png',      fullImage: 'images/project/digimastery-index-full.webp',  meta: ['Digital Marketing', 'Coaching', 'Education', 'Institute', 'Marketing Agency', 'Dashboard'], url: 'https://codecloud-labs.github.io/DigiMastery-DigitalMarketing_Website/' },
+  { name: 'DigiMastery — Course Platform',       image: 'images/project/digimastery-index1.png',     fullImage: 'images/project/digimastery-index1-full.webp', meta: ['Digital Marketing', 'Coaching', 'Education', 'Institute', 'Academy', 'EdTech'],             url: 'https://codecloud-labs.github.io/DigiMastery-DigitalMarketing_Website/index1.html' },
+  { name: 'DigiMastery — Crimson Studio',        image: 'images/project/digimastery-index2.png',     fullImage: 'images/project/digimastery-index2-full.webp', meta: ['Digital Marketing', 'Coaching', 'Education', 'Institute', 'Marketing Agency', 'UI/UX'],     url: 'https://codecloud-labs.github.io/DigiMastery-DigitalMarketing_Website/index2.html' },
+  { name: 'DigiMastery — Dark Analytics',        image: 'images/project/digimastery-index3.png',     fullImage: 'images/project/digimastery-index3-full.webp', meta: ['Digital Marketing', 'Coaching', 'Education', 'Institute', 'Marketing Agency', 'Dashboard'], url: 'https://codecloud-labs.github.io/DigiMastery-DigitalMarketing_Website/index3.html' },
+  { name: 'DigiMastery — Split Portal',          image: 'images/project/digimastery-index4.png',     fullImage: 'images/project/digimastery-index4-full.webp', meta: ['Digital Marketing', 'Coaching', 'Education', 'Institute', 'Academy', 'Dashboard'],          url: 'https://codecloud-labs.github.io/DigiMastery-DigitalMarketing_Website/index4.html' },
+  { name: 'DigiMastery — Light Edition',         image: 'images/project/digimastery-index5.png',     fullImage: 'images/project/digimastery-index5-full.webp', meta: ['Digital Marketing', 'Coaching', 'Education', 'Institute', 'Marketing Agency', 'UI/UX'],     url: 'https://codecloud-labs.github.io/DigiMastery-DigitalMarketing_Website/index5.html' },
+  { name: 'The APEX Ecosystem — Gym & ERP',      image: 'images/project/apex-eco-erp.webp',           slides: [
+      { label: 'Admin ERP',     src: 'images/project/apex-eco-erp.webp' },
+      { label: 'HR Manager',    src: 'images/project/apex-eco-hr.webp' },
+      { label: 'Reception',     src: 'images/project/apex-eco-reception.webp' },
+      { label: 'Member Portal', src: 'images/project/apex-eco-member.webp' },
+      { label: 'Gym Website',   src: 'images/project/apex-eco-website.webp' },
+      { label: 'Ecosystem Hub', src: 'images/project/apex-eco-hub.webp' }
+    ], meta: ['Gym-ERP', 'ERP', 'Gym', 'Dashboard', 'Fitness', 'Website'],                                 url: 'https://codecloud-labs.github.io/THE_APEX_ECOSYSTEM-GYM-Website_ERP/' },
+  { name: 'APEX Fitness — Performance Gym',      image: 'images/project/gym-index.png',              fullImage: 'images/project/gym-index-full.webp',          meta: ['Gym', 'Fitness', 'Website', 'UI/UX'],                                                       url: 'https://codecloud-labs.github.io/Gym_Websites/' },
+  { name: 'APEX Fitness — Gold Legacy',          image: 'images/project/gym-index2.png',             fullImage: 'images/project/gym-index2-full.webp',         meta: ['Gym', 'Fitness', 'Website', 'UI/UX', 'Luxury'],                                             url: 'https://codecloud-labs.github.io/Gym_Websites/index2.html' },
+  { name: 'APEX Fitness — Classic Legacy',       image: 'images/project/gym-index3.png',             fullImage: 'images/project/gym-index3-full.webp',         meta: ['Gym', 'Fitness', 'Website', 'UI/UX', 'Luxury'],                                             url: 'https://codecloud-labs.github.io/Gym_Websites/index3.html' },
+  { name: 'APEX Club — Wellness Edition',        image: 'images/project/gym-index4.png',             fullImage: 'images/project/gym-index4-full.webp',         meta: ['Gym', 'Fitness', 'Website', 'UI/UX', 'Luxury'],                                             url: 'https://codecloud-labs.github.io/Gym_Websites/index4.html' },
+  { name: 'IRONFORGE — Elite Gym Club',          image: 'images/project/gym-index5.png',             fullImage: 'images/project/gym-index5-full.webp',         meta: ['Gym', 'Fitness', 'Website', 'UI/UX'],                                                       url: 'https://codecloud-labs.github.io/Gym_Websites/index5.html' },
+  { name: 'WorkSphereHR — Workforce OS',         image: 'images/project/worksphere-admin.webp',       slides: [
+      { label: 'Admin Portal', src: 'images/project/worksphere-admin.webp' },
+      { label: 'HR Manager',   src: 'images/project/worksphere-hr.webp' },
+      { label: 'Team Manager', src: 'images/project/worksphere-manager.webp' },
+      { label: 'Employee',     src: 'images/project/worksphere-employee.webp' },
+      { label: 'Analytics',    src: 'images/project/worksphere-analytics.webp' },
+      { label: 'Login',        src: 'images/project/worksphere-login.webp' }
+    ], meta: ['ERP', 'CRM', 'Dashboard', 'UI/UX', 'HR', 'SaaS'],                                           url: 'https://codecloud-labs.github.io/WorkSphere-Complete_Workforce_Operating_System/' },
+  { name: 'Learnix Academy CRM & ERP',           image: 'images/project/learnix-admin.webp',         slides: [
+      { label: 'Admin Overview',  src: 'images/project/learnix-admin.webp' },
+      { label: 'Telecaller CRM',  src: 'images/project/learnix-telecaller.webp' },
+      { label: 'Trainer Portal',  src: 'images/project/learnix-trainer.webp' },
+      { label: 'Student Portal',  src: 'images/project/learnix-student.webp' },
+      { label: 'Role Login',      src: 'images/project/learnix-login.webp' }
+    ], meta: ['ERP', 'CRM', 'Dashboard', 'Coaching', 'Education', 'Academy'],                              url: 'https://codecloud-labs.github.io/Learnix_Treaining_Acadmey/' },
+  { name: 'Meridian Campus Operating System',    image: 'images/project/meridian-campus-admin.webp',  slides: [
+      { label: 'Admin Console',  src: 'images/project/meridian-campus-admin.webp' },
+      { label: 'ERP & Finance',  src: 'images/project/meridian-campus-erp.webp' },
+      { label: 'Faculty Room',   src: 'images/project/meridian-campus-faculty.webp' },
+      { label: 'Student Portal', src: 'images/project/meridian-campus-student.webp' },
+      { label: 'Parent Portal',  src: 'images/project/meridian-campus-parent.webp' },
+      { label: 'Login',          src: 'images/project/meridian-campus-login.webp' }
+    ], meta: ['ERP', 'Dashboard', 'Coaching', 'Education', 'Academy', 'Campus'],                           url: 'https://codecloud-labs.github.io/Campus_Operating_System/' }
+];
+
+(function () {
+  var DEMO_HOST_RE = /(?:^|\.)(vercel\.app|netlify\.app|onrender\.com|pages\.dev|web\.app|firebaseapp\.com|surge\.sh)$/i;
+  var GITHUB_HOST_RE = /(?:^|\.)(github\.io|github\.com)$/i;
+  var TYPE_FILTERS = [
+    { id: 'all',    label: 'All',                      icon: '' },
+    { id: 'live',   label: 'Live Website',             icon: 'fa-solid fa-globe' },
+    { id: 'demo',   label: 'UI/UX Demo',               icon: 'fa-solid fa-object-group' },
+    { id: 'github', label: 'Frontend (GitHub Pages)',  icon: 'fa-brands fa-github' }
+  ];
+
+  var state = {
+    query: '',
+    type: 'all',
+    meta: 'All',
+    view: 'mosaic',
+    cfIndex: 0,
+    modalIdx: -1
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function linkAttributes(url) {
+    var external = /^https?:\/\//i.test(url) || /\.pdf$/i.test(url);
+    return external ? ' target="_blank" rel="noopener noreferrer"' : '';
+  }
+
+  /**
+   * Resolves the project type keys ('live', 'demo', 'github') from an optional
+   * `item.type` override or by inspecting the URL host.
+   */
+  function getItemTypes(item) {
+    if (item.type) {
+      return Array.isArray(item.type) ? item.type : [item.type];
+    }
+    var host = '';
+    try {
+      host = new URL(item.url, window.location.href).hostname.toLowerCase();
+    } catch (err) {
+      host = '';
+    }
+    if (GITHUB_HOST_RE.test(host)) return ['github'];
+    if (DEMO_HOST_RE.test(host)) return ['demo'];
+    if (/^https?:\/\//i.test(item.url || '')) return ['live'];
+    return ['demo'];
+  }
+
+  function getFiltered() {
+    var q = state.query.trim().toLowerCase();
+    return SHOWCASE_ITEMS.map(function (item, idx) {
+      return { item: item, idx: idx };
+    }).filter(function (entry) {
+      var it = entry.item;
+      var typeOk = state.type === 'all' || getItemTypes(it).indexOf(state.type) !== -1;
+      if (!typeOk) return false;
+      var metaOk = state.meta === 'All' || it.meta.some(function (m) {
+        return m.toLowerCase() === state.meta.toLowerCase();
+      });
+      if (!metaOk) return false;
+      if (!q) return true;
+      var hay = (it.name + ' ' + it.meta.join(' ') + ' ' + it.url).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function buildFilterRow(rowId, labelIcon, labelText, items, activeKey, attrName) {
+    var row = document.getElementById(rowId);
+    row.innerHTML = '<span class="sc-row-label"><i class="' + labelIcon + '" aria-hidden="true"></i> ' + labelText + '</span>' +
+      items.map(function (item) {
+        var on = item.key === activeKey;
+        var ico = item.icon ? '<i class="' + item.icon + '" aria-hidden="true"></i> ' : '';
+        return '<button type="button" class="sc-pill' + (on ? ' active' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" ' + attrName + '="' + esc(item.key) + '">' +
+          ico + esc(item.label) + ' <span class="sc-pill-count">(' + item.count + ')</span></button>';
+      }).join('');
+  }
+
+  /* Build Type filter pills automatically from item URLs */
+  function buildTypeBar() {
+    var counts = { all: SHOWCASE_ITEMS.length, live: 0, demo: 0, github: 0 };
+    SHOWCASE_ITEMS.forEach(function (it) {
+      getItemTypes(it).forEach(function (t) {
+        if (Object.prototype.hasOwnProperty.call(counts, t)) counts[t] += 1;
+      });
+    });
+    buildFilterRow('typeFilterRow', 'fa-solid fa-layer-group', 'Type', TYPE_FILTERS.map(function (t) {
+      return { key: t.id, label: t.label, icon: t.icon, count: counts[t.id] };
+    }), state.type, 'data-type');
+  }
+
+  /* Build Meta filter pills automatically from SHOWCASE_ITEMS */
+  function buildMetaBar() {
+    var counts = {};
+    SHOWCASE_ITEMS.forEach(function (it) {
+      it.meta.forEach(function (m) { counts[m] = (counts[m] || 0) + 1; });
+    });
+    var ordered = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var topTags = ['All'].concat(ordered.slice(0, 13));
+    document.getElementById('statTotal').textContent = SHOWCASE_ITEMS.length;
+    document.getElementById('statTags').textContent = ordered.length;
+    document.getElementById('scTotalCount').textContent = SHOWCASE_ITEMS.length;
+
+    buildFilterRow('metaFilterRow', 'fa-solid fa-filter', 'Meta', topTags.map(function (tag) {
+      return { key: tag, label: tag, icon: '', count: tag === 'All' ? SHOWCASE_ITEMS.length : counts[tag] };
+    }), state.meta, 'data-meta');
+  }
+
+  function mediaHTML(it, isLazy, openIdx) {
+    var hasSlides = Array.isArray(it.slides) && it.slides.length > 1;
+    var cls = hasSlides ? 'sc-media is-slides' : (it.fullImage ? 'sc-media is-fullscroll' : 'sc-media');
+    var attrs = openIdx != null
+      ? ' tabindex="0" role="button" aria-label="Preview ' + esc(it.name) + '" data-open-idx="' + openIdx + '"'
+      : '';
+    if (hasSlides) {
+      var slidesAttrs = ' data-slide-idx="0"';
+      var imgsHtml = it.slides.map(function (sl, i) {
+        return '<img class="sc-slide-img' + (i === 0 ? ' is-active' : '') + '" decoding="async" src="' + esc(sl.src) + '" alt="' + esc(it.name + ' — ' + sl.label) + '" />';
+      }).join('');
+      return '<div class="' + cls + '"' + slidesAttrs + attrs + '>' + imgsHtml + '</div>';
+    }
+    var src = it.fullImage || it.image;
+    return '<div class="' + cls + '"' + attrs + '>' +
+      '<img' + (isLazy ? ' loading="lazy"' : '') + ' src="' + esc(src) + '" alt="' + esc(it.name) + '" />' +
+    '</div>';
+  }
+
+  function renderMosaic(list) {
+    var grid = document.getElementById('scGrid');
+    if (!list.length) { grid.innerHTML = ''; return; }
+    grid.innerHTML = list.map(function (entry, pos) {
+      var it = entry.item;
+      var stagger = Math.min(pos * 20, 320);
+      return '<article class="sc-card" style="--stagger:' + stagger + 'ms" data-idx="' + entry.idx + '">' +
+        mediaHTML(it, true, entry.idx) +
+        '<div class="sc-card-body">' +
+          '<div class="sc-card-head">' +
+            '<h3 class="sc-card-title">' + esc(it.name) + '</h3>' +
+          '</div>' +
+          '<div class="sc-card-foot">' +
+            '<a class="sc-link-btn" href="' + esc(it.url) + '"' + linkAttributes(it.url) + '>Open Link <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>' +
+            '<button type="button" class="sc-preview-btn" data-open-idx="' + entry.idx + '" aria-label="Full view of ' + esc(it.name) + '"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderCoverflow(list) {
+    var vp = document.getElementById('cfViewport');
+    var curEl = document.getElementById('cfCur');
+    var totEl = document.getElementById('cfTot');
+    if (!list.length) { vp.innerHTML = ''; curEl.textContent = '0'; totEl.textContent = '0'; return; }
+    if (state.cfIndex >= list.length) state.cfIndex = 0;
+    if (state.cfIndex < 0) state.cfIndex = list.length - 1;
+    curEl.textContent = state.cfIndex + 1;
+    totEl.textContent = list.length;
+
+    vp.innerHTML = list.map(function (entry, i) {
+      var it = entry.item;
+      var offset = i - state.cfIndex;
+      var abs = Math.abs(offset);
+      if (abs > 4) return '';
+      var tx = offset * 185;
+      var tz = -abs * 120;
+      var ry = offset * -20;
+      var sc = Math.max(0.68, 1 - abs * 0.14);
+      var op = abs === 0 ? 1 : Math.max(0.25, 1 - abs * 0.25);
+      return '<div class="cf-slide' + (abs === 0 ? ' is-center' : '') + '" data-cf-pos="' + i + '" data-open-idx="' + entry.idx + '" ' +
+        'style="transform:translateX(' + tx + 'px) translateZ(' + tz + 'px) rotateY(' + ry + 'deg) scale(' + sc + ');opacity:' + op + ';z-index:' + (20 - abs) + '">' +
+        mediaHTML(it, false) +
+        '<div class="cf-body">' +
+          '<div class="d-flex justify-content-between align-items-center gap-2">' +
+            '<h3 class="sc-card-title" style="font-size:.96rem">' + esc(it.name) + '</h3>' +
+            '<a class="kb-go" href="' + esc(it.url) + '"' + linkAttributes(it.url) + ' onclick="event.stopPropagation()" aria-label="Open ' + esc(it.name) + '"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderBento(list) {
+    var kb = document.getElementById('kbGrid');
+    if (!list.length) { kb.innerHTML = ''; return; }
+    var spans = ['kb-hero', '', 'kb-wide', 'kb-tall', '', 'kb-wide', '', ''];
+    kb.innerHTML = list.map(function (entry, pos) {
+      var it = entry.item;
+      var span = spans[pos % spans.length];
+      return '<div class="kb-tile ' + span + '" data-open-idx="' + entry.idx + '">' +
+        '<div class="kb-bg-media">' +
+          '<img loading="lazy" src="' + esc(it.image) + '" alt="' + esc(it.name) + '" />' +
+        '</div>' +
+        '<div class="kb-over">' +
+          '<div class="kb-actions">' +
+            '<div class="kb-name mb-0">' + esc(it.name) + '</div>' +
+            '<a class="kb-go" href="' + esc(it.url) + '"' + linkAttributes(it.url) + ' onclick="event.stopPropagation()" aria-label="Visit ' + esc(it.name) + '"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderOrbit(list) {
+    var wrap = document.getElementById('orbWrap');
+    if (!list.length) { wrap.innerHTML = ''; return; }
+    var half = Math.ceil(list.length / 2);
+    var rowA = list.slice(0, half);
+    var rowB = list.slice(half);
+    if (!rowB.length) rowB = rowA;
+
+    function buildRow(items, dir) {
+      var chunk = items.map(function (entry) {
+        var it = entry.item;
+        return '<div class="orb-item" data-open-idx="' + entry.idx + '">' +
+          '<div class="sc-media"><img loading="lazy" src="' + esc(it.image) + '" alt="' + esc(it.name) + '" /></div>' +
+          '<div class="orb-body">' +
+            '<div class="orb-item-title">' + esc(it.name) + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+      var reps = Math.max(1, Math.ceil(6 / items.length));
+      var halfHtml = new Array(reps + 1).join(chunk);
+      return '<div class="orb-row"><div class="orb-track ' + dir + '">' + halfHtml + halfHtml + '</div></div>';
+    }
+    wrap.innerHTML = buildRow(rowA, 'ltr') + buildRow(rowB, 'rtl');
+  }
+
+  var showcaseObserver = null;
+  var slidesAutoTimer = null;
+
+  function setMediaSlide(mediaEl, nextIdx) {
+    var imgs = mediaEl.querySelectorAll('.sc-slide-img');
+    if (!imgs.length) return;
+    var idx = ((nextIdx % imgs.length) + imgs.length) % imgs.length;
+    var prevIdx = parseInt(mediaEl.dataset.slideIdx || '0', 10) || 0;
+    if (idx === prevIdx && imgs[idx].classList.contains('is-active')) return;
+    if (!imgs[idx].complete || imgs[idx].naturalWidth === 0) return;
+    mediaEl.dataset.slideIdx = String(idx);
+    imgs.forEach(function (img, i) {
+      img.classList.toggle('is-prev', i === prevIdx && i !== idx);
+      img.classList.toggle('is-active', i === idx);
+    });
+  }
+
+  function observeShowcaseMedia() {
+    var nodes = document.querySelectorAll('.sc-media.is-fullscroll, .sc-media.is-slides');
+    if (showcaseObserver) showcaseObserver.disconnect();
+    if (!nodes.length || !('IntersectionObserver' in window)) return;
+    showcaseObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    }, { rootMargin: '120px 0px' });
+    nodes.forEach(function (el) { showcaseObserver.observe(el); });
+
+    if (!slidesAutoTimer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      slidesAutoTimer = setInterval(function () {
+        if (document.hidden || document.getElementById('scModal').classList.contains('open')) return;
+        document.querySelectorAll('.sc-media.is-slides:not(.is-offscreen):not(.is-scrubbing)').forEach(function (el) {
+          var cur = parseInt(el.dataset.slideIdx || '0', 10) || 0;
+          setMediaSlide(el, cur + 1);
+        });
+      }, 1800);
+    }
+  }
+
+  function renderAll() {
+    var list = getFiltered();
+    document.getElementById('scVisibleCount').textContent = list.length;
+    document.getElementById('scEmpty').classList.toggle('show', list.length === 0);
+    if (state.view === 'mosaic') renderMosaic(list);
+    else if (state.view === 'coverflow') renderCoverflow(list);
+    else if (state.view === 'bento') renderBento(list);
+    else if (state.view === 'orbit') renderOrbit(list);
+    observeShowcaseMedia();
+  }
+
+  /* Lightbox Inspector */
+  function renderModalSlide(item, slideIdx) {
+    var slidesBar = document.getElementById('scModalSlides');
+    var mediaBox = document.getElementById('scModalMedia');
+    var imgEl = document.getElementById('scModalImg');
+    var hasSlides = Array.isArray(item.slides) && item.slides.length > 1;
+    if (!hasSlides) {
+      slidesBar.classList.remove('show');
+      slidesBar.innerHTML = '';
+      mediaBox.classList.toggle('is-fullscroll', !!item.fullImage);
+      imgEl.src = item.fullImage || item.image;
+      imgEl.alt = item.name;
+      return;
+    }
+    var idx = ((slideIdx % item.slides.length) + item.slides.length) % item.slides.length;
+    state.modalSlideIdx = idx;
+    mediaBox.classList.remove('is-fullscroll');
+    imgEl.src = item.slides[idx].src;
+    imgEl.alt = item.name + ' — ' + item.slides[idx].label;
+    var tabsHtml = item.slides.map(function (sl, i) {
+      return '<button type="button" class="sc-slide-tab' + (i === idx ? ' active' : '') + '" data-modal-slide="' + i + '">' + esc(sl.label) + '</button>';
+    }).join('');
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    slidesBar.innerHTML =
+      '<div class="sc-modal-slide-tabs">' + tabsHtml + '</div>' +
+      '<div class="sc-modal-slide-step">' +
+        '<button type="button" class="cf-nav" data-modal-slide-step="-1" aria-label="Previous screen"><i class="fa-solid fa-chevron-left"></i></button>' +
+        '<span class="sc-slide-count">' + pad(idx + 1) + ' / ' + pad(item.slides.length) + '</span>' +
+        '<button type="button" class="cf-nav" data-modal-slide-step="1" aria-label="Next screen"><i class="fa-solid fa-chevron-right"></i></button>' +
+      '</div>';
+    slidesBar.classList.add('show');
+  }
+
+  function openModal(itemIdx, slideIdx) {
+    var item = SHOWCASE_ITEMS[itemIdx];
+    if (!item) return;
+    state.modalIdx = itemIdx;
+    var modal = document.getElementById('scModal');
+    var mediaBox = document.getElementById('scModalMedia');
+    document.getElementById('scModalTitle').textContent = item.name;
+    mediaBox.scrollTop = 0;
+    renderModalSlide(item, slideIdx || 0);
+
+    var urlBtn = document.getElementById('scModalUrl');
+    urlBtn.href = item.url;
+    if (/^https?:\/\//i.test(item.url) || /\.pdf$/i.test(item.url)) {
+      urlBtn.setAttribute('target', '_blank');
+      urlBtn.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      urlBtn.removeAttribute('target');
+      urlBtn.removeAttribute('rel');
+    }
+
+    document.getElementById('scModalMeta').innerHTML = item.meta.map(function (m) {
+      return '<button type="button" class="sc-meta-chip" data-modal-meta="' + esc(m) + '">' + esc(m) + '</button>';
+    }).join('');
+
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('scModal').classList.remove('open');
+    document.body.style.overflow = '';
+    state.modalIdx = -1;
+  }
+
+  function stepModal(delta) {
+    if (state.modalIdx < 0) return;
+    var list = getFiltered();
+    if (!list.length) return;
+    var pos = list.findIndex(function (e) { return e.idx === state.modalIdx; });
+    var nextPos = pos === -1 ? 0 : (pos + delta + list.length) % list.length;
+    openModal(list[nextPos].idx);
+  }
+
+  function bindFilterRow(rowId, stateKey, datasetKey) {
+    var row = document.getElementById(rowId);
+    row.addEventListener('click', function (e) {
+      var btn = e.target.closest('.sc-pill');
+      if (!btn) return;
+      state[stateKey] = btn.dataset[datasetKey];
+      row.querySelectorAll('.sc-pill').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      state.cfIndex = 0;
+      renderAll();
+    });
+  }
+
+  /* Event Wiring */
+  buildTypeBar();
+  buildMetaBar();
+  renderAll();
+
+  var searchEl = document.getElementById('scSearch');
+  var clearBtn = document.getElementById('scSearchClear');
+  var kbdHint = document.getElementById('scSearchKbd');
+
+  searchEl.addEventListener('input', function () {
+    state.query = searchEl.value;
+    clearBtn.classList.toggle('show', !!state.query);
+    kbdHint.style.display = state.query ? 'none' : '';
+    renderAll();
+  });
+
+  clearBtn.addEventListener('click', function () {
+    searchEl.value = '';
+    state.query = '';
+    clearBtn.classList.remove('show');
+    kbdHint.style.display = '';
+    renderAll();
+    searchEl.focus();
+  });
+
+  bindFilterRow('typeFilterRow', 'type', 'type');
+  bindFilterRow('metaFilterRow', 'meta', 'meta');
+
+  document.querySelectorAll('.sc-mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.view = btn.dataset.view;
+      document.querySelectorAll('.sc-mode-btn').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.sc-view').forEach(function (v) { v.classList.remove('active'); });
+      document.getElementById('view-' + state.view).classList.add('active');
+      renderAll();
+    });
+  });
+
+  document.getElementById('scResetAll').addEventListener('click', function () {
+    state.query = '';
+    state.type = 'all';
+    state.meta = 'All';
+    searchEl.value = '';
+    clearBtn.classList.remove('show');
+    kbdHint.style.display = '';
+    buildTypeBar();
+    buildMetaBar();
+    renderAll();
+  });
+
+  var scStage = document.getElementById('showcaseStage');
+  scStage.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var mediaEl = e.target.closest('.sc-media.is-slides');
+    if (!mediaEl) return;
+    var imgs = mediaEl.querySelectorAll('.sc-slide-img');
+    if (imgs.length < 2) return;
+    var rect = mediaEl.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    mediaEl.classList.add('is-scrubbing');
+    var ratio = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
+    setMediaSlide(mediaEl, Math.floor(ratio * imgs.length));
+  });
+  scStage.addEventListener('pointerout', function (e) {
+    var mediaEl = e.target.closest('.sc-media.is-slides');
+    if (mediaEl && !mediaEl.contains(e.relatedTarget)) {
+      mediaEl.classList.remove('is-scrubbing');
+    }
+  });
+
+  function openTargetWithSlide(openTarget) {
+    var idx = parseInt(openTarget.dataset.openIdx, 10);
+    var card = openTarget.closest('.sc-card, .cf-slide');
+    var mediaEl = openTarget.classList.contains('sc-media') ? openTarget : (card ? card.querySelector('.sc-media.is-slides') : null);
+    var slideIdx = mediaEl ? (parseInt(mediaEl.dataset.slideIdx || '0', 10) || 0) : 0;
+    openModal(idx, slideIdx);
+  }
+
+  scStage.addEventListener('click', function (e) {
+    var cfSlide = e.target.closest('.cf-slide');
+    if (cfSlide && !cfSlide.classList.contains('is-center')) {
+      state.cfIndex = parseInt(cfSlide.dataset.cfPos, 10);
+      renderCoverflow(getFiltered());
+      return;
+    }
+    var openTarget = e.target.closest('[data-open-idx]');
+    if (openTarget) openTargetWithSlide(openTarget);
+  });
+
+  scStage.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var openTarget = e.target.closest('[data-open-idx]');
+    if (openTarget) {
+      e.preventDefault();
+      openTargetWithSlide(openTarget);
+    }
+  });
+
+  /* Pure 3D Stacked Image Hero Carousel */
+  (function initHeroCarousel() {
+    var FEATURED_NAMES = [
+      'AAPS World E-Commerce',
+      'AS Digital Academy',
+      'Dr Anoop',
+      'SM Racks',
+      'Hospital Management ERP',
+      'WorkSphereHR — Workforce OS',
+      'Meridian Campus Operating System',
+      'The APEX Ecosystem — Gym & ERP',
+      'WebSkillPro — 3D Agency Landing',
+      'Frost & Bloom — Parlor & Café'
+    ];
+    var slides = [];
+    FEATURED_NAMES.forEach(function (nm) {
+      var found = SHOWCASE_ITEMS.findIndex(function (it) { return it.name === nm; });
+      if (found !== -1) slides.push({ item: SHOWCASE_ITEMS[found], idx: found });
+    });
+    if (!slides.length) {
+      slides = SHOWCASE_ITEMS.slice(0, 8).map(function (it, i) { return { item: it, idx: i }; });
+    }
+
+    var shell = document.getElementById('heroCarousel');
+    var stage = document.getElementById('hcStage');
+    var track = document.getElementById('hcTrack');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var heroIdx = 0;
+    var hovered = false;
+
+    track.innerHTML = slides.map(function (entry, i) {
+      var it = entry.item;
+      return '<div class="hc-card" role="button" tabindex="0" aria-label="Preview ' + esc(it.name) + '" data-hc-pos="' + i + '" data-item-idx="' + entry.idx + '">' +
+        '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" />' +
+      '</div>';
+    }).join('');
+
+    function renderHeroDeck() {
+      var cards = track.querySelectorAll('.hc-card');
+      var len = slides.length;
+      cards.forEach(function (card, i) {
+        var rel = (i - heroIdx + len) % len;
+        card.className = 'hc-card';
+        if (rel === 0) card.classList.add('is-active');
+        else if (rel === 1) card.classList.add('is-next-1');
+        else if (rel === 2) card.classList.add('is-next-2');
+        else if (rel === len - 1) card.classList.add('is-prev');
+      });
+    }
+
+    function goHero(nextIdx) {
+      heroIdx = (nextIdx + slides.length) % slides.length;
+      renderHeroDeck();
+    }
+
+    track.addEventListener('click', function (e) {
+      var card = e.target.closest('.hc-card');
+      if (!card) return;
+      var pos = parseInt(card.dataset.hcPos, 10);
+      if (pos !== heroIdx) { goHero(pos); return; }
+      openModal(parseInt(card.dataset.itemIdx, 10));
+    });
+
+    track.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.hc-card');
+      if (!card) return;
+      e.preventDefault();
+      var pos = parseInt(card.dataset.hcPos, 10);
+      if (pos !== heroIdx) goHero(pos);
+      else openModal(parseInt(card.dataset.itemIdx, 10));
+    });
+
+    shell.addEventListener('mouseenter', function () { hovered = true; });
+    shell.addEventListener('mouseleave', function () { hovered = false; });
+
+    /* Drag / swipe support on hero deck */
+    var dragStartX = null;
+    stage.addEventListener('pointerdown', function (e) { dragStartX = e.clientX; });
+    stage.addEventListener('pointerup', function (e) {
+      if (dragStartX === null) return;
+      var dx = e.clientX - dragStartX;
+      dragStartX = null;
+      if (Math.abs(dx) < 38) return;
+      goHero(dx < 0 ? heroIdx + 1 : heroIdx - 1);
+    });
+    stage.addEventListener('pointercancel', function () { dragStartX = null; });
+
+    if (!reduceMotion && slides.length > 1) {
+      setInterval(function () {
+        if (!hovered && !document.hidden && !document.getElementById('scModal').classList.contains('open')) {
+          goHero(heroIdx + 1);
+        }
+      }, 1000);
+    }
+
+    document.getElementById('heroLiveJump').addEventListener('click', function () {
+      var liveBtn = document.querySelector('#typeFilterRow [data-type="live"]');
+      if (liveBtn) liveBtn.click();
+      document.getElementById('showcaseToolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    renderHeroDeck();
+  })();
+
+  document.getElementById('cfPrev').addEventListener('click', function () {
+    var list = getFiltered();
+    if (!list.length) return;
+    state.cfIndex = (state.cfIndex - 1 + list.length) % list.length;
+    renderCoverflow(list);
+  });
+  document.getElementById('cfNext').addEventListener('click', function () {
+    var list = getFiltered();
+    if (!list.length) return;
+    state.cfIndex = (state.cfIndex + 1) % list.length;
+    renderCoverflow(list);
+  });
+
+  /* Touch / pointer swipe support on 3D Coverflow Stage */
+  (function () {
+    var vp = document.getElementById('cfViewport');
+    var startX = null;
+    vp.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    vp.addEventListener('pointerup', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 42) return;
+      document.getElementById(dx < 0 ? 'cfNext' : 'cfPrev').click();
+    });
+    vp.addEventListener('pointercancel', function () { startX = null; });
+  })();
+
+  /* Smooth internal page transition fade */
+  (function () {
+    var overlay = document.getElementById('navTransition');
+    if (!overlay) return;
+    var reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href]');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')
+        || href.startsWith('tel:') || link.hasAttribute('target') || link.hasAttribute('download')) return;
+      if (!href.endsWith('.html') && href.indexOf('.html#') === -1) return;
+      e.preventDefault();
+      overlay.classList.add('show');
+      setTimeout(function () { window.location.href = href; }, reduceM ? 0 : 340);
+    });
+  })();
+
+  /* Modal interactions */
+  document.getElementById('scModalClose').addEventListener('click', closeModal);
+  document.getElementById('scModalBackdrop').addEventListener('click', closeModal);
+  document.getElementById('scModalPrev').addEventListener('click', function () { stepModal(-1); });
+  document.getElementById('scModalNext').addEventListener('click', function () { stepModal(1); });
+  document.getElementById('scModalSlides').addEventListener('click', function (e) {
+    var item = SHOWCASE_ITEMS[state.modalIdx];
+    if (!item || !item.slides) return;
+    var tab = e.target.closest('[data-modal-slide]');
+    if (tab) {
+      renderModalSlide(item, parseInt(tab.dataset.modalSlide, 10) || 0);
+      return;
+    }
+    var step = e.target.closest('[data-modal-slide-step]');
+    if (step) {
+      renderModalSlide(item, (state.modalSlideIdx || 0) + (parseInt(step.dataset.modalSlideStep, 10) || 0));
+    }
+  });
+
+  document.getElementById('scModalMeta').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-modal-meta]');
+    if (!btn) return;
+    state.meta = btn.dataset.modalMeta;
+    closeModal();
+    buildMetaBar();
+    renderAll();
+  });
+
+  document.getElementById('scModalCopy').addEventListener('click', function () {
+    var url = document.getElementById('scModalUrl').href;
+    var btn = this;
+    var orig = btn.innerHTML;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(function () { btn.innerHTML = orig; }, 1400);
+      }).catch(function () {});
+    }
+  });
+
+  /* Keyboard shortcuts */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== searchEl && !document.getElementById('scModal').classList.contains('open')) {
+      e.preventDefault();
+      searchEl.focus();
+      return;
+    }
+    if (document.getElementById('scModal').classList.contains('open')) {
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft') stepModal(-1);
+      else if (e.key === 'ArrowRight') stepModal(1);
+    } else if (state.view === 'coverflow') {
+      if (e.key === 'ArrowLeft') document.getElementById('cfPrev').click();
+      else if (e.key === 'ArrowRight') document.getElementById('cfNext').click();
+    }
+  });
+
+  /* Scroll-to-top button */
+  var topBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', function () {
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 350);
+  }, { passive: true });
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* Custom cursor (fine pointers only) */
+  if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var dot = document.getElementById('cursorDot');
+    var ring = document.getElementById('cursorRing');
+    var mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    });
+    (function loop() {
+      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest('a,button,.sc-media,.kb-tile,.orb-item,.cf-slide,.hc-card')) {
+        dot.classList.add('hovered'); ring.classList.add('hovered');
+      } else {
+        dot.classList.remove('hovered'); ring.classList.remove('hovered');
+      }
+    });
+    document.body.classList.add('cursor-ready');
+  }
+
+  /* Particles background */
+  window.addEventListener('load', function () {
+    if (typeof particlesJS === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      particlesJS('particles-js', {
+        particles: {
+          number: { value: 42, density: { enable: true, value_area: 900 } },
+          color: { value: '#ffc200' },
+          shape: { type: 'circle' },
+          opacity: { value: 0.25, random: true },
+          size: { value: 2.5, random: true },
+          line_linked: { enable: true, distance: 140, color: '#ffc200', opacity: 0.1, width: 1 },
+          move: { enable: true, speed: 1.4, direction: 'none', random: true, out_mode: 'out' }
+        },
+        interactivity: {
+          detect_on: 'canvas',
+          events: { onhover: { enable: true, mode: 'grab' }, resize: true },
+          modes: { grab: { distance: 130, line_linked: { opacity: 0.3 } } }
+        },
+        retina_detect: true
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
