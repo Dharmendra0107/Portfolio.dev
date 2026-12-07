@@ -2,11 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Showcase &amp; Visual Lab — Dharmendra Kumar Yadav</title>
   <meta name="description" content="Interactive visual showcase by Dharmendra Kumar Yadav — explore websites, client builds, ERP systems, and dashboards with instant search, meta filters, 3D stage, bento, and orbit views." />
   <meta name="theme-color" content="#000000" />
   <link rel="shortcut icon" href="images/dklogo.png" type="image/x-png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="DK Portfolio" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -595,7 +602,7 @@
      -> UI/UX Demo, and custom live domains -> Live Website.
 ═══════════════════════════════════════════════════════════════════════ */
 var SHOWCASE_ITEMS = [
-  /* ── 73 CLIENT PROJECT SCREENSHOTS (images/project/) ── */
+  /* ── 74 CLIENT PROJECT SCREENSHOTS (images/project/) ── */
   { name: 'AAPS World E-Commerce',       image: 'images/project/aapsworld.com.png',          fullImage: 'images/project/aapsworld-com-full.png',     meta: ['Project', 'Client', 'E-Commerce', 'Full Stack'], url: 'https://aapsworld.com/' },
   { name: 'AAPS World Service Master',   image: 'images/project/aapsworld.in.png',           fullImage: 'images/project/aapsworld-in-full.webp',     meta: ['Project', 'Client', 'Services', 'Full Stack'],   url: 'https://aapsworld.in/' },
   { name: 'Nigam Air Conditioning',      image: 'images/project/nigam.png',                  fullImage: 'images/project/nigam-full.webp',          meta: ['Project', 'Client', 'Services', 'Frontend'],     url: 'https://nigamairconditioning.com/' },
@@ -741,7 +748,8 @@ var SHOWCASE_ITEMS = [
       { label: 'HR Manager',     src: 'images/project/medicare-react-hr.webp' },
       { label: 'Role Login',     src: 'images/project/medicare-react-login.webp' }
     ], meta: ['Hospital-ERP', 'ERP', 'Hospital', 'Healthcare', 'UI/UX', 'React', 'Dashboard'], type: 'demo', url: 'https://hospital-management-erp-react.dksilentkiller.workers.dev/' },
-  { name: 'LIFE Fertility & Gynaecology — Web Edition', image: 'images/project/life-fertility-html.webp', fullImage: 'images/project/life-fertility-html-full.webp', meta: ['UI/UX', 'Hospital', 'Healthcare', 'Clinic', 'Gynaecology', 'Fertility', 'Website'], type: ['demo', 'github'], url: 'https://codecloud-labs.github.io/Life-Fertility-Hospital-Homepage-html-website-/' }
+  { name: 'LIFE Fertility & Gynaecology — Web Edition', image: 'images/project/life-fertility-html.webp', fullImage: 'images/project/life-fertility-html-full.webp', meta: ['UI/UX', 'Hospital', 'Healthcare', 'Clinic', 'Gynaecology', 'Fertility', 'Website'], type: ['demo', 'github'], url: 'https://codecloud-labs.github.io/Life-Fertility-Hospital-Homepage-html-website-/' },
+  { name: 'Harsha Hospital — Multispeciality Website',  image: 'images/project/harsha-hospital.webp',     fullImage: 'images/project/harsha-hospital-full.webp',     meta: ['UI/UX', 'Hospital', 'Healthcare', 'Medical', 'Clinic', 'Website'],            type: ['demo', 'github'], url: 'https://codecloud-labs.github.io/HarshaHospital_Website-ui-html/' }
 ];
 
 (function () {
@@ -1587,5 +1595,6 @@ var SHOWCASE_ITEMS = [
   });
 })();
 </script>
+<script src="pwa-install.js" defer></script>
 </body>
 </html>

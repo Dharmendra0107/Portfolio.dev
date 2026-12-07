@@ -2,7 +2,7 @@
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>Projects | Dharmendra Kumar Yadav – Full Stack Developer</title>
   <meta name="description" content="Full Stack Developer project showcase – Django, Laravel, MERN, React. 12+ projects with live demos."/>
   <meta name="author" content="Dharmendra Kumar Yadav"/>
@@ -22,9 +22,12 @@
   <meta name="twitter:description" content="Full Stack Developer project showcase – Django · Laravel · MERN"/>
   <meta name="twitter:image" content="https://dharmendra0107.tech/images/og-preview.jpg"/>
   <link rel="shortcut icon" href="images/dklogo.png" type="image/x-png"/>
-  <link rel="apple-touch-icon" href="images/dklogo.png"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
   <meta name="apple-mobile-web-app-title" content="DK Portfolio"/>
 
   <script type="application/ld+json">
@@ -3848,14 +3851,7 @@ function buildCard(p, delay) {
   });
 })();
 
-/* PWA SERVICE WORKER — only on http(s), never errors out on file:// during local dev */
-(function () {
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
-    });
-  }
-})();
+/* PWA registration and install UI are handled centrally in pwa-install.js */
 
 /* SCROLL PROGRESS BAR */
 (function () {
@@ -4077,6 +4073,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { ['
   if (backdrop) backdrop.addEventListener('click', closeCmd);
 })();
 </script>
+<script src="pwa-install.js" defer></script>
 
 </body>
 </html>

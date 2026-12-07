@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Dharmendra Kumar Yadav – Software Developer skilled in Python, Django, PHP, Laravel, React, and modern DevOps tooling." />
   <meta name="author" content="Dharmendra Kumar Yadav" />
   <meta name="robots" content="index, follow" />
@@ -22,6 +22,13 @@
   <meta name="twitter:description" content="Software Developer skilled in Python, Django, PHP, Laravel, and React." />
   <meta name="twitter:image" content="https://dharmendra0107.tech/images/og-preview.jpg" />
   <link rel="shortcut icon" href="images/dklogo.png" type="image/x-png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="DK Portfolio" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2192,6 +2199,7 @@ class Environment {
     </div>
     <div class="text-center mt-5" data-aos="fade-up">
       <a href="project.html" class="see-all-btn"><i class="fa-solid fa-arrow-right"></i> See All Projects</a>
+      <p class="mt-3 mb-0" style="font-size:.85rem;color:rgba(255,255,255,.52)">or view the <a href="showcase.html" style="color:rgba(255,255,255,.78);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">visual showcase</a></p>
     </div>
   </div>
 </section>
@@ -3059,7 +3067,8 @@ class Environment {
     { section: 'Actions',  label: 'Open LinkedIn',  sub: 'linkedin.com/in/dharmendra0107', icon: 'fab fa-linkedin', action: function() { window.open('https://www.linkedin.com/in/dharmendra0107/','_blank'); } },
     { section: 'Actions',  label: 'Send Email',     sub: 'dkmom00@gmail.com',   icon: 'fa-solid fa-paper-plane',  action: function() { window.location='mailto:dkmom00@gmail.com'; } },
     { section: 'Actions',  label: 'WhatsApp',       sub: '+91 6306008818',      icon: 'fab fa-whatsapp',          action: function() { window.open('https://api.whatsapp.com/send/?phone=916306008818','_blank'); } },
-    { section: 'Pages',    label: 'All Projects',   sub: 'project.html',        icon: 'fa-solid fa-arrow-right',  action: function() { window.location='project.html'; } }
+    { section: 'Pages',    label: 'All Projects',    sub: 'project.html',        icon: 'fa-solid fa-arrow-right',  action: function() { window.location='project.html'; } },
+    { section: 'Pages',    label: 'Visual Showcase', sub: 'showcase.html',       icon: 'fa-solid fa-images',       action: function() { window.location='showcase.html'; } }
   ];
   var filtered = items, sel = 0;
   function render(query) {
@@ -3266,5 +3275,6 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { ['c
   document.querySelectorAll('.sk-bcard').forEach(function(c){ obs.observe(c); });
 })();
 </script>
+<script src="pwa-install.js" defer></script>
 </body>
 </html>
