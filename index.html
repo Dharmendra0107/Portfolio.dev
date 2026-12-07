@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
   <meta name="description" content="Dharmendra Kumar Yadav – Software Developer skilled in Python, Django, PHP, Laravel, React, and modern DevOps tooling." />
   <meta name="author" content="Dharmendra Kumar Yadav" />
   <meta name="robots" content="index, follow" />
@@ -22,13 +22,6 @@
   <meta name="twitter:description" content="Software Developer skilled in Python, Django, PHP, Laravel, and React." />
   <meta name="twitter:image" content="https://dharmendra0107.tech/images/og-preview.jpg" />
   <link rel="shortcut icon" href="images/dklogo.png" type="image/x-png" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="DK Portfolio" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,10 +81,15 @@
       border-radius:10px;transition:top .25s ease;text-decoration:none!important}
     .skip-link:focus{top:16px;outline:3px solid #fff;outline-offset:2px}
     #particles-js{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1}
-    .cursor-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);position:fixed;pointer-events:none;z-index:999998;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;box-shadow:0 0 10px rgba(255,194,0,.6)}
-    .cursor-ring{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,194,0,.5);position:fixed;pointer-events:none;z-index:999997;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
+    .cursor-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);position:fixed;pointer-events:none;z-index:999998;transform:translate(-50%,-50%);opacity:0;transition:width .2s,height .2s,background .2s,opacity .2s}
+    .cursor-ring{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,194,0,.5);position:fixed;pointer-events:none;z-index:999997;transform:translate(-50%,-50%);opacity:0;transition:width .2s,height .2s,border-color .2s,opacity .2s}
+    body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
     .cursor-dot.hovered{width:12px;height:12px;background:#fff}
     .cursor-ring.hovered{width:48px;height:48px;border-color:var(--gold)}
+    @media(max-width:991px),(pointer:coarse),(hover:none){
+      body.cursor-ready,body.cursor-ready *{cursor:auto!important}
+      .cursor-dot,.cursor-ring{display:none!important;opacity:0!important}
+    }
     /* NAVBAR */
     .navbar{position:fixed;top:0;left:0;width:100%;z-index:9999;background:transparent!important;transition:transform .3s,opacity .3s;padding:12px 0 0}
     .navbar.navbar-intro{animation:navbarFadeDown .9s ease forwards}
@@ -111,7 +109,6 @@
     .navbar-collapse.show{margin-top:12px;padding:14px 12px 6px;border-radius:18px;background:rgba(12,12,12,.72);border:1px solid rgba(255,194,0,.16);backdrop-filter:blur(18px)}
     .navbar-collapse.show .navbar-nav{align-items:stretch}
     .navbar-collapse.show .nav-link{text-align:center;width:100%}
-    .mobile-bottom-tab{display:none}
     @keyframes navbarFadeDown{0%{opacity:0;transform:translateY(-30px)}100%{opacity:1;transform:translateY(0)}}
     /* SECTIONS */
     section{padding:40px 0;position:relative;z-index:2}
@@ -533,54 +530,180 @@
     @media(max-width:480px){
       .sk-bcard{padding:22px 18px;border-radius:18px}
       .sk-chip-tip{display:none}}
-    /* ── OPEN TO WORK — mobile dropdown row (shows only inside the hamburger menu) ── */
+    /* ── HANGING STUDIO DOOR SIGN (OPEN TO JOIN / WORK) ── */
+    .otw-door-wrap{
+      position:relative;display:inline-flex;align-items:center;margin-left:auto;margin-right:8px;z-index:100}
+    @media(min-width:992px){
+      .otw-door-wrap{margin-right:0}
+      .navbar-expand-lg .navbar-nav .nav-link{white-space:nowrap}
+    }
+    @media(min-width:992px) and (max-width:1199.98px){
+      .navbar-expand-lg .navbar-nav .nav-link{padding:.5rem .58rem!important;font-size:.86rem}
+    }
+    .otw-door-trigger{
+      position:relative;display:inline-flex;flex-direction:column;align-items:center;
+      background:transparent;border:0;padding:0;margin:0;cursor:pointer;color:inherit;
+      outline:none}
+    .otw-door-trigger:focus-visible .otw-door-board{
+      outline:2px solid var(--gold);outline-offset:3px;border-radius:11px}
+    .otw-door-pin{
+      width:6px;height:6px;border-radius:50%;position:relative;z-index:2;flex-shrink:0;
+      background:radial-gradient(circle at 35% 35%,#fff0a6,var(--gold) 60%,#997000 100%);
+      box-shadow:0 0 0 1.5px rgba(255,194,0,.28),0 2px 5px rgba(0,0,0,.6)}
+    .otw-door-cords{
+      width:44px;height:9px;display:block;margin-top:-2px;pointer-events:none;flex-shrink:0}
+    .otw-door-board{
+      display:block;perspective:650px;margin-top:-1px;transform-origin:top center;
+      animation:otwDoorSway 4.8s ease-in-out infinite}
+    @keyframes otwDoorSway{
+      0%,100%{transform:rotate(-1.6deg)}
+      50%{transform:rotate(1.6deg)}
+    }
+    .otw-door-flip{
+      display:grid;transform-style:preserve-3d;
+      transition:transform .52s cubic-bezier(.22,1,.36,1)}
+    .otw-door-wrap:hover .otw-door-board,
+    .otw-door-wrap:focus-within .otw-door-board,
+    .otw-door-wrap.is-open .otw-door-board{
+      animation-play-state:paused}
+    .otw-door-wrap:hover .otw-door-flip,
+    .otw-door-wrap:focus-within .otw-door-flip,
+    .otw-door-wrap.is-open .otw-door-flip{
+      transform:rotateY(180deg)}
+    .otw-door-face{
+      grid-area:1/1;display:inline-flex;align-items:center;gap:8px;
+      padding:5px 12px;border-radius:10px;white-space:nowrap;
+      backface-visibility:hidden;-webkit-backface-visibility:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+    .otw-door-front{
+      background:linear-gradient(165deg,#17171f,#0c0c10);
+      border:1.5px solid rgba(255,194,0,.45);
+      opacity:1;transition:opacity .2s ease}
+    .otw-door-back{
+      transform:rotateY(180deg);
+      background:linear-gradient(145deg,#ffd347,var(--gold) 62%,#e2a400);
+      border:1.5px solid #ffe485;color:#181818;justify-content:center;
+      opacity:0;transition:opacity .2s ease}
+    .otw-door-wrap:hover .otw-door-front,
+    .otw-door-wrap:focus-within .otw-door-front,
+    .otw-door-wrap.is-open .otw-door-front{opacity:0}
+    .otw-door-wrap:hover .otw-door-back,
+    .otw-door-wrap:focus-within .otw-door-back,
+    .otw-door-wrap.is-open .otw-door-back{opacity:1}
+    .otw-door-back i{font-size:.78rem;color:#181818;flex-shrink:0}
+    .otw-door-dot{
+      width:7px;height:7px;border-radius:50%;background:#22c55e;flex-shrink:0;
+      position:relative;box-shadow:0 0 8px rgba(34,197,94,.75)}
+    .otw-door-dot::after{
+      content:'';position:absolute;inset:-4px;border-radius:50%;
+      background:rgba(34,197,94,.4);animation:otwBeacon 2.2s ease-out infinite}
+    @keyframes otwBeacon{
+      0%{transform:scale(.6);opacity:.75}
+      70%{transform:scale(1.85);opacity:0}
+      100%{opacity:0}
+    }
+    .otw-door-copy{display:flex;flex-direction:column;line-height:1.12;text-align:left}
+    .otw-door-front .otw-door-copy b{
+      font-size:.69rem;font-weight:800;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+    .otw-door-front .otw-door-copy small{
+      font-size:.55rem;font-weight:600;color:var(--gold);letter-spacing:.04em;margin-top:1px}
+    .otw-door-back .otw-door-copy b{
+      font-size:.69rem;font-weight:900;color:#181818;letter-spacing:.06em;text-transform:uppercase}
+    .otw-door-back .otw-door-copy small{
+      font-size:.55rem;font-weight:700;color:rgba(24,24,24,.78);letter-spacing:.03em;margin-top:1px}
+    .otw-title-compact{display:none}
+
+    .otw-door-card{
+      position:absolute;top:calc(100% + 12px);right:0;width:274px;
+      background:rgba(12,12,16,.96);border:1px solid rgba(255,194,0,.28);
+      border-radius:16px;padding:15px 16px;text-align:left;
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      box-shadow:0 22px 52px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.06);
+      opacity:0;transform:translateY(6px) scale(.98);pointer-events:none;
+      transition:opacity .22s ease,transform .22s cubic-bezier(.16,1,.3,1);z-index:120}
+    .otw-door-card::before{
+      content:'';position:absolute;top:-14px;left:0;right:0;height:14px}
+    @media(hover:hover) and (pointer:fine){
+      .otw-door-wrap:hover .otw-door-card,
+      .otw-door-wrap:focus-within .otw-door-card{
+        opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+    }
+    .otw-door-wrap.is-open .otw-door-card{
+      opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+    .otw-door-card-head{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+    .otw-door-card-tag{
+      display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:800;
+      letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+    .otw-door-live-pill{
+      display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+      background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);
+      font-size:.64rem;font-weight:700;color:#4ade80}
+    .otw-door-live-pill .otw-door-dot{width:6px;height:6px}
+    .otw-door-card-msg{
+      margin:0 0 10px;font-size:.76rem;line-height:1.45;color:rgba(255,255,255,.84);font-weight:500}
+    .otw-door-meta{
+      display:flex;flex-direction:column;gap:5px;padding:9px 0;
+      border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);
+      margin-bottom:11px;font-size:.73rem;color:rgba(255,255,255,.68)}
+    .otw-door-meta span{display:flex;align-items:center;gap:8px}
+    .otw-door-meta i{color:var(--gold);font-size:.7rem;width:13px;text-align:center;flex-shrink:0}
+    .otw-door-cta{
+      display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+      padding:8px 14px;border-radius:999px;background:var(--gold);color:#181818!important;
+      font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+      text-decoration:none!important;transition:transform .2s ease,background .2s ease}
+    .otw-door-cta:hover{background:#ffd23f;color:#181818!important;transform:translateY(-1px)}
+    .otw-door-cta i{font-size:.72rem;transition:transform .2s ease}
+    .otw-door-cta:hover i{transform:translateX(3px)}
+
+    /* Mobile navbar compact hanging sign + expanded dropdown door card */
     .otw-mobile-item{
-      display:none;align-items:center;gap:10px;
-      margin-top:12px;padding:12px 14px;border-radius:14px;
-      background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.2)}
-    .otw-mobile-item .otw-toggle-track{flex-shrink:0}
-    .otw-mobile-item .otw-toggle-label{display:flex;flex-direction:column;line-height:1.2}
+      display:none;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border-radius:14px;
+      background:linear-gradient(145deg,rgba(255,194,0,.09),rgba(34,197,94,.06));
+      border:1px solid rgba(255,194,0,.28);text-decoration:none!important;color:#fff;
+      transition:border-color .22s ease,transform .2s ease}
+    .otw-mobile-item:hover{border-color:var(--gold);color:#fff!important}
+    .otw-mobile-hanger{
+      display:inline-flex;flex-direction:column;align-items:center;flex-shrink:0}
+    .otw-mobile-hanger .otw-door-pin{width:5px;height:5px}
+    .otw-mobile-hanger .otw-door-cords{width:34px;height:8px;margin-top:-1px}
+    .otw-mobile-sign{
+      display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;
+      background:rgba(14,14,18,.92);border:1px solid rgba(255,194,0,.45);
+      font-size:.64rem;font-weight:800;letter-spacing:.08em;color:#fff}
+    .otw-mobile-copy{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0}
+    .otw-mobile-copy b{font-size:.78rem;font-weight:800;color:#fff}
+    .otw-mobile-copy small{font-size:.67rem;font-weight:600;color:var(--gold);margin-top:2px}
+    .otw-mobile-arrow{
+      width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+      background:rgba(255,194,0,.14);color:var(--gold);font-size:.74rem;flex-shrink:0}
+
     @media(max-width:991px){
       .otw-mobile-item{display:flex}
+      .otw-door-wrap{margin-right:6px}
+      .otw-door-pin{width:5px;height:5px}
+      .otw-door-cords{width:30px;height:7px}
+      .otw-door-face{padding:4px 10px;border-radius:9px;gap:6px}
+      .otw-title-full,.otw-door-front .otw-door-copy small,.otw-door-back .otw-door-copy small{display:none}
+      .otw-title-compact{display:inline}
+      .otw-door-front .otw-door-copy b,.otw-door-back .otw-door-copy b{font-size:.64rem;letter-spacing:.07em}
     }
-    /* ── OPEN TO WORK — toggle switch v5 ── */
-    .otw-toggle{
-      position:relative;display:inline-flex;align-items:center;gap:9px;
-      margin-left:12px;cursor:default}
-    .otw-toggle-track{
-      position:relative;width:34px;height:19px;border-radius:999px;flex-shrink:0;
-      background:linear-gradient(90deg,#16803b,#22c55e);
-      box-shadow:inset 0 1px 3px rgba(0,0,0,.35),0 0 10px rgba(34,197,94,.25);
-      transition:box-shadow .25s}
-    .otw-toggle:hover .otw-toggle-track{box-shadow:inset 0 1px 3px rgba(0,0,0,.35),0 0 16px rgba(34,197,94,.45)}
-    .otw-toggle-knob{
-      position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;
-      background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-    .otw-toggle-knob::after{
-      content:'';position:absolute;inset:-5px;border-radius:50%;
-      background:rgba(34,197,94,.35);animation:otwKnobPulse 2.2s ease-out infinite}
-    @keyframes otwKnobPulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.7);opacity:0}100%{opacity:0}}
-    .otw-toggle-label{display:flex;flex-direction:column;line-height:1.15}
-    .otw-toggle-label b{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.88);letter-spacing:.01em}
-    .otw-toggle-label small{font-size:.6rem;font-weight:600;color:#22c55e;letter-spacing:.06em;text-transform:uppercase}
-    .otw-toggle-tip{
-      position:absolute;top:calc(100% + 12px);right:0;
-      min-width:230px;background:rgba(10,10,10,.98);border:1px solid rgba(255,255,255,.1);
-      border-radius:14px;padding:14px 16px;font-size:.75rem;line-height:1.6;
-      color:rgba(255,255,255,.6);opacity:0;transform:translateY(4px);pointer-events:none;
-      transition:opacity .2s,transform .2s;z-index:50;
-      box-shadow:0 20px 48px rgba(0,0,0,.6);text-align:left;white-space:normal}
-    .otw-toggle:hover .otw-toggle-tip,.otw-toggle:focus-visible .otw-toggle-tip{opacity:1;transform:translateY(0)}
-    .otw-toggle-tip-row{display:flex;align-items:center;gap:8px;margin-top:6px}
-    .otw-toggle-tip-row:first-child{margin-top:0}
-    .otw-toggle-tip-row i{color:var(--gold);font-size:.7rem;width:12px;flex-shrink:0;text-align:center}
-    @media(max-width:768px){
-      .otw-toggle-label{display:none}
-      .otw-toggle{margin-left:8px}
-      .otw-toggle-tip{right:auto;left:50%;transform:translate(-50%,4px)}
-      .otw-toggle:hover .otw-toggle-tip{transform:translate(-50%,0)}
+    @media(max-width:767px){
+      .otw-door-card{right:-52px;width:min(286px,calc(100vw - 28px))}
     }
-    @media(prefers-reduced-motion:reduce){.otw-toggle-knob::after{animation:none}}
+    @media(max-width:400px){
+      .navbar-brand{font-size:1.06rem;gap:8px}
+      .navbar-brand img{width:32px;height:32px}
+      .otw-door-cords{width:26px;height:6px}
+      .otw-door-face{padding:4px 8px;gap:5px}
+      .otw-door-dot{width:6px;height:6px}
+      .otw-door-front .otw-door-copy b,.otw-door-back .otw-door-copy b{font-size:.6rem}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .otw-door-board,.otw-door-dot::after{animation:none}
+      .otw-door-flip,.otw-door-card{transition:none}
+    }
     /* ── GITHUB PROFILE CARD ── */
     .gh-stats-section{padding:50px 0 10px;position:relative;z-index:2}
     .gh-card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:20px;
@@ -856,25 +979,30 @@
     .site-footer{background:rgba(18,18,18,.62);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-top:1px solid rgba(255,194,0,.18);padding:40px 0 24px;text-align:center;position:relative;z-index:2}
     .footer-socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--gold);font-size:1.35rem;border:2px solid rgba(255,194,0,.3);margin:0 5px 12px;transition:color .25s,background .25s,transform .25s,border-color .25s}
     .footer-socials a:hover{color:var(--gold)!important;transform:scale(1.12) rotate(-4deg);border-color:var(--gold)}
-    .footer-showcase-wrap{margin:4px 0 14px}
-    .footer-showcase-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 16px;border-radius:999px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.72);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.16);transition:color .25s,border-color .25s,background .25s}
-    .footer-showcase-btn:hover{color:var(--gold)!important;border-color:rgba(255,194,0,.45);background:rgba(255,194,0,.07)}
     .footer-tagline{color:var(--text-muted);font-size:.95rem;margin:12px 0 6px}
     .footer-credit{color:rgba(255,255,255,.5);font-size:.88rem}
     .footer-credit a{color:var(--gold)}
     .footer-credit i{color:#e74c3c;animation:heartbeat 1.2s infinite}
-    .scroll-top-btn{position:fixed;bottom:30px;right:30px;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#181818;display:flex;align-items:center;justify-content:center;font-size:1.3rem;z-index:9998;opacity:0;pointer-events:none;transition:opacity .4s,transform .3s;border:2px solid var(--gold);cursor:pointer;box-shadow:0 4px 20px rgba(255,194,0,.35)}
+    .scroll-top-btn{position:fixed;bottom:30px;right:30px;width:52px;height:52px;border-radius:50%;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.05rem;z-index:9998;opacity:0;pointer-events:none;border:none;padding:0;cursor:pointer;overflow:hidden;box-shadow:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .35s ease,transform .28s cubic-bezier(.22,.61,.36,1),color .25s ease,background-position .38s cubic-bezier(.22,.61,.36,1)}
     .scroll-top-btn.show{opacity:1;pointer-events:auto}
-    .scroll-top-btn:hover{transform:translateY(-4px);color:var(--gold)}
+    .scroll-top-btn:hover{transform:translateY(-3px);color:var(--gold);box-shadow:none}
+    .scroll-top-btn i{position:relative;z-index:2;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+    .scroll-top-btn:hover i{transform:translateY(-2px)}
+    .scroll-top-progress{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;z-index:3}
+    .scroll-top-track{fill:none;stroke:rgba(255,194,0,.22);stroke-width:2}
+    .scroll-top-arc{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8;transition:stroke-dashoffset .08s linear}
 
     /* ── MUSIC TOGGLE — bottom left, opt-in, off by default ── */
     .music-widget{position:fixed;bottom:30px;left:30px;z-index:9998}
     .music-toggle{position:relative;width:52px;height:52px;border-radius:50%;
-      background:rgba(18,18,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-      border:1.5px solid rgba(255,194,0,.35);color:var(--gold);display:flex;align-items:center;
-      justify-content:center;font-size:1.05rem;z-index:2;cursor:pointer;
-      transition:border-color .3s,box-shadow .3s,transform .3s;box-shadow:0 4px 20px rgba(0,0,0,.35)}
-    .music-toggle:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 26px rgba(255,194,0,.2)}
+      background-color:rgba(18,18,18,.78);
+      background-image:linear-gradient(90deg,rgba(255,194,0,.16) 50%,rgba(18,18,18,.78) 50%);
+      background-size:202% 100%;background-position:100% 0;background-repeat:no-repeat;
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border:1.5px solid rgba(255,194,0,.28);color:var(--gold);display:flex;align-items:center;
+      justify-content:center;font-size:1.05rem;z-index:2;cursor:pointer;box-shadow:none;
+      transition:border-color .3s,transform .28s cubic-bezier(.22,.61,.36,1),background-position .38s cubic-bezier(.22,.61,.36,1)}
+    .music-toggle:hover{border-color:var(--gold);transform:translateY(-3px);background-position:0 0;box-shadow:none}
 
     /* Shown only right after a muted autoplay succeeds — makes it obvious
        that music IS running, just silently, and one tap turns on sound. */
@@ -944,19 +1072,19 @@
       width:14px;height:14px;border-radius:50%;background:var(--gold);
       border:2px solid #181818;box-shadow:0 0 6px rgba(255,194,0,.6);cursor:pointer}
     @media(max-width:768px){
-      .music-toggle{width:46px;height:46px}
+      .music-toggle,.scroll-top-btn{width:46px;height:46px;font-size:.98rem}
       .music-panel{height:46px;left:23px}
       .music-panel-volume input[type="range"]{width:64px}
     }
     @media(max-width:991px){
-      .music-widget{bottom:calc(78px + env(safe-area-inset-bottom))}
-      .scroll-top-btn{bottom:calc(78px + env(safe-area-inset-bottom))}
+      .music-widget{left:16px;bottom:calc(20px + env(safe-area-inset-bottom))}
+      .scroll-top-btn{right:16px;bottom:calc(20px + env(safe-area-inset-bottom))}
     }
     @media(prefers-reduced-motion:reduce){.music-toggle .ring{display:none}.music-toggle.playing .bars span{animation:none;height:9px}}
 
     /* RESPONSIVE */
     @media(max-width:768px){
-      body{padding-top:84px;padding-bottom:88px}
+      body{padding-top:84px}
       .navbar{padding:12px 12px 0}
       .navbar>.container{margin:0 auto}
       section{padding:70px 12px 40px}
@@ -970,12 +1098,10 @@
       #about .about-text p,#about .about-text h5{margin-left:auto;margin-right:auto}
     }
     @media(max-width:991px){
+      #home{padding-left:0;padding-right:0}
       .navbar>.container{padding:10px 14px;border-radius:18px}
       .navbar-nav{gap:.15rem}
-      .mobile-bottom-tab{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9997;display:flex;justify-content:center;pointer-events:none}
-      .mobile-bottom-tab-link{pointer-events:auto;display:flex;align-items:center;gap:9px;justify-content:center;width:100%;padding:13px 22px;border-radius:18px;background:rgba(18,18,18,.78);border:1px solid rgba(255,194,0,.18);box-shadow:0 14px 32px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:rgba(255,255,255,.86)!important;font-weight:700;font-size:.95rem;transition:transform .25s,border-color .25s,background .25s,color .25s}
-      .mobile-bottom-tab-link i{color:var(--gold);font-size:1rem}
-      .mobile-bottom-tab-link:hover{transform:translateY(-2px);border-color:rgba(255,194,0,.34);color:var(--gold)!important}
+      .hero-cta{justify-content:center!important}
     }
     @media(max-width:480px){
       body{padding-top:80px}
@@ -1024,44 +1150,31 @@
     #entranceOverlay::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
       background:radial-gradient(ellipse 900px 500px at 50% 55%,rgba(255,194,0,.09) 0%,transparent 70%)}
     #entranceParticles{position:absolute;inset:0;z-index:1;touch-action:none}
-    .entrance-btn-wrap{position:absolute;bottom:13%;left:0;right:0;z-index:2;
-      display:flex;justify-content:center;opacity:0;transform:translateY(18px) scale(.9);
-      pointer-events:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+    .entrance-btn-wrap{position:absolute;bottom:12%;left:0;right:0;z-index:2;
+      display:flex;justify-content:center;padding:0 16px;opacity:0;transform:translateY(16px) scale(.96);
+      pointer-events:none;transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
     .entrance-btn-wrap.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-    .entrance-btn{position:relative;background:rgba(0,0,0,.35);border:2px solid #ffc200;color:#ffc200;
-      padding:15px 38px;border-radius:50px;cursor:pointer;overflow:hidden;
-      font-family:'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;
-      font-size:.82rem;display:inline-flex;align-items:center;gap:12px;isolation:isolate;
-      backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-      animation:entranceGlow 2.6s ease-in-out infinite;
-      transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .2s ease,border-color .25s ease}
-    @keyframes entranceGlow{
-      0%,100%{box-shadow:0 0 0 0 rgba(255,194,0,.35),0 0 18px rgba(255,194,0,.15)}
-      50%{box-shadow:0 0 0 8px rgba(255,194,0,0),0 0 30px rgba(255,194,0,.35)}
+    .entrance-btn{position:relative;background:rgba(14,14,18,.82);border:1.5px solid rgba(255,194,0,.48);
+      color:#f5f5f5;padding:13px 28px;border-radius:999px;cursor:pointer;overflow:hidden;
+      font-family:var(--font);font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+      font-size:.86rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+      box-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      transition:color .28s ease,transform .25s cubic-bezier(.16,1,.3,1),border-color .28s ease,background-size .38s cubic-bezier(.16,1,.3,1)}
+    .entrance-btn:hover{color:#181818!important;border-color:var(--gold);transform:translateY(-2px);box-shadow:none}
+    .entrance-btn:active{transform:translateY(0) scale(.98)}
+    .entrance-btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .entrance-btn .arrow{display:inline-flex;align-items:center;justify-content:center;
+      font-size:.9rem;color:var(--gold);transition:transform .28s cubic-bezier(.16,1,.3,1),color .28s ease}
+    .entrance-btn:hover .arrow{color:#181818;transform:translateX(4px)}
+    @media(max-width:480px){
+      .entrance-btn-wrap{bottom:11%}
+      .entrance-btn{padding:12px 24px;font-size:.78rem;letter-spacing:.1em;gap:10px}
+      .entrance-btn .arrow{font-size:.82rem}
     }
-    .entrance-btn::before{
-      content:'';position:absolute;inset:-2px;z-index:-1;border-radius:50px;
-      background:conic-gradient(from 0deg,transparent 0%,rgba(255,194,0,.6) 12%,transparent 24%);
-      animation:entranceSpin 3.2s linear infinite;opacity:.7}
-    @keyframes entranceSpin{to{transform:rotate(360deg)}}
-    .entrance-btn::after{
-      content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
-      background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
-      transform:skewX(-20deg);animation:entranceShimmer 3.2s ease-in-out infinite}
-    @keyframes entranceShimmer{
-      0%{left:-60%}
-      35%,100%{left:130%}
-    }
-    .entrance-btn:hover{color:#000;transform:translateY(-3px) scale(1.03);
-      box-shadow:0 0 0 0 rgba(255,194,0,0),0 10px 34px rgba(255,194,0,.45);animation-play-state:paused}
-    .entrance-btn:active{transform:translateY(-1px) scale(.98)}
-    .entrance-btn .arrow{transition:transform .25s ease;font-size:1rem}
-    .entrance-btn:hover .arrow{transform:translateX(6px)}
     @media(prefers-reduced-motion:reduce){
-      .entrance-btn{animation:none}
-      .entrance-btn::before,.entrance-btn::after{animation:none;display:none}
+      .entrance-btn,.entrance-btn .arrow{transition:none}
+      #entranceOverlay{display:none!important}
     }
-    @media(prefers-reduced-motion:reduce){#entranceOverlay{display:none!important}}
     /* ═══ DHARMENDRA PARTICLE ENTRANCE — CSS END ═══ */
     /* ═══ LEFT-TO-RIGHT COLOR FILL HOVER EFFECT ═══ */
     .nav-link,.navbar-toggler,.btn-hero-primary,.btn-hero-outline,
@@ -1069,8 +1182,7 @@
     .project-media-badge,.project-tag,.btn-proj-solid,.btn-proj-outline,
     .see-all-btn,.contact-action-card,.sk-chip,.cs-close,.resume-close,
     .kbd-close,.cmd-item,.resume-dl-btn,.footer-cta-btn.primary,
-    .footer-cta-btn.outline,.footer-socials a,.scroll-top-btn,
-    .mobile-bottom-tab-link,.entrance-btn{
+    .footer-cta-btn.outline,.footer-socials a,.scroll-top-btn,.entrance-btn{
       --fill-rest:transparent;
       --fill-hover:var(--gold);
       background-color:transparent;
@@ -1085,7 +1197,8 @@
     .nav-link{--fill-hover:rgba(255,194,0,.12)}
     .navbar-toggler{--fill-rest:rgba(255,255,255,.03);--fill-hover:rgba(255,194,0,.08)}
     .btn-hero-primary,.footer-cta-btn.primary{--fill-rest:var(--gold);--fill-hover:transparent}
-    .btn-proj-solid,.resume-dl-btn,.scroll-top-btn{--fill-rest:var(--gold);--fill-hover:#181818}
+    .btn-proj-solid,.resume-dl-btn{--fill-rest:var(--gold);--fill-hover:#181818}
+    .scroll-top-btn{--fill-rest:rgba(18,18,18,.78);--fill-hover:rgba(255,194,0,.16)}
     .projects-swiper .swiper-button-prev,.projects-swiper .swiper-button-next{--fill-rest:rgba(18,18,18,.65)}
     .project-media-badge{--fill-rest:rgba(10,10,10,.55)}
     .project-tag{--fill-rest:rgba(255,255,255,.04);--fill-hover:rgba(255,194,0,.08)}
@@ -1094,8 +1207,7 @@
     .cs-close,.resume-close,.kbd-close{--fill-rest:rgba(255,255,255,.06);--fill-hover:rgba(255,194,0,.15)}
     .cmd-item{--fill-hover:rgba(255,194,0,.1)}
     .footer-socials a{--fill-hover:rgba(255,194,0,.12)}
-    .mobile-bottom-tab-link{--fill-rest:rgba(18,18,18,.78);--fill-hover:rgba(255,194,0,.12)}
-    .entrance-btn{--fill-rest:rgba(0,0,0,.35);--fill-hover:#ffc200}
+    .entrance-btn{--fill-rest:rgba(14,14,18,.82);--fill-hover:var(--gold)}
 
     .nav-link:hover,.nav-link.active,.navbar-toggler:hover,
     .btn-hero-primary:hover,.btn-hero-outline:hover,
@@ -1105,8 +1217,7 @@
     .contact-action-card:hover,.sk-chip:hover,.cs-close:hover,.resume-close:hover,
     .kbd-close:hover,.cmd-item:hover,.cmd-item.selected,.resume-dl-btn:hover,
     .footer-cta-btn.primary:hover,.footer-cta-btn.outline:hover,
-    .footer-socials a:hover,.scroll-top-btn:hover,.mobile-bottom-tab-link:hover,
-    .entrance-btn:hover{
+    .footer-socials a:hover,.scroll-top-btn:hover,.entrance-btn:hover{
       background-position:0 0;
     }
 
@@ -1133,7 +1244,7 @@
       .see-all-btn,.contact-action-card,.sk-chip,.cs-close,.resume-close,
       .kbd-close,.cmd-item,.resume-dl-btn,.footer-cta-btn.primary,
       .footer-cta-btn.outline,.footer-socials a,.scroll-top-btn,
-      .mobile-bottom-tab-link,.entrance-btn,.project-card-body h5,.navbar-brand .brand-text{
+      .entrance-btn,.project-card-body h5,.navbar-brand .brand-text{
         transition-duration:.01ms!important;
       }
     }
@@ -1160,7 +1271,7 @@
   <div class="entrance-echo" aria-hidden="true">Dharmendra</div>
   <div id="entranceParticles" role="img" aria-label="Dharmendra Kumar Yadav — animated particle text"></div>
   <div class="entrance-btn-wrap" id="entranceBtnWrap">
-    <button id="entranceBtn" class="entrance-btn" type="button">Enter the World <span class="arrow" aria-hidden="true">&rarr;</span></button>
+    <button id="entranceBtn" class="entrance-btn" type="button"><span>Enter the World</span><span class="arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></button>
   </div>
 </div>
 <script>
@@ -1753,10 +1864,58 @@ class Environment {
       <img src="images/dklogo.png" alt="DK Logo" onerror="this.style.display='none'">
       <span class="brand-text">Dharmendra</span>
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <div class="otw-door-wrap order-2 order-lg-3" id="otwDoorWrap">
+      <button type="button" class="otw-door-trigger" id="otwDoorTrigger" aria-expanded="false" aria-controls="otwDoorCard" aria-label="Door is open: I'm open to join full-time or freelance teams">
+        <span class="otw-door-pin" aria-hidden="true"></span>
+        <svg class="otw-door-cords" viewBox="0 0 46 11" fill="none" aria-hidden="true">
+          <path d="M23 1 L7 10.5 M23 1 L39 10.5" stroke="rgba(255,194,0,.62)" stroke-width="1.35" stroke-linecap="round"/>
+          <circle cx="7" cy="10" r="1.4" fill="rgba(255,194,0,.75)"/>
+          <circle cx="39" cy="10" r="1.4" fill="rgba(255,194,0,.75)"/>
+        </svg>
+        <span class="otw-door-board">
+          <span class="otw-door-flip">
+            <span class="otw-door-face otw-door-front">
+              <span class="otw-door-dot" aria-hidden="true"></span>
+              <span class="otw-door-copy">
+                <b class="otw-title-full">Open to Join</b>
+                <b class="otw-title-compact">I'm Open</b>
+                <small>Let's Work Together</small>
+              </span>
+            </span>
+            <span class="otw-door-face otw-door-back" aria-hidden="true">
+              <i class="fa-solid fa-door-open"></i>
+              <span class="otw-door-copy">
+                <b class="otw-title-full">Step Inside</b>
+                <b class="otw-title-compact">Join / Hire</b>
+                <small>Hire or Collab &rarr;</small>
+              </span>
+            </span>
+          </span>
+        </span>
+      </button>
+
+      <div class="otw-door-card" id="otwDoorCard" role="region" aria-label="Availability details">
+        <div class="otw-door-card-head">
+          <span class="otw-door-card-tag"><i class="fa-solid fa-door-open" aria-hidden="true"></i> Studio Door Sign</span>
+          <span class="otw-door-live-pill"><span class="otw-door-dot" aria-hidden="true"></span> Available</span>
+        </div>
+        <p class="otw-door-card-msg">Yes, I'm open to join! Ready for full-time software roles &amp; custom product builds.</p>
+        <div class="otw-door-meta">
+          <span><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Full-Time Roles &amp; Freelance</span>
+          <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lucknow, India &middot; Remote OK</span>
+          <span><i class="fa-solid fa-bolt" aria-hidden="true"></i> Immediate Joining</span>
+        </div>
+        <a href="#contact" class="otw-door-cta" id="otwDoorCta">
+          <span>Come Say Hello</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <button class="navbar-toggler order-3" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <i class="fa-solid fa-bars" id="navIcon"></i>
     </button>
-    <div class="collapse navbar-collapse" id="navMenu">
+    <div class="collapse navbar-collapse order-4 order-lg-2" id="navMenu">
       <ul class="navbar-nav mx-auto gap-1">
         <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
@@ -1767,20 +1926,21 @@ class Environment {
         <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
-      <div class="otw-mobile-item">
-        <span class="otw-toggle-track" aria-hidden="true"><span class="otw-toggle-knob"></span></span>
-        <span class="otw-toggle-label"><b>Open to Work</b><small>Available now</small></span>
-      </div>
+      <a href="#contact" class="otw-mobile-item" id="otwMobileCard">
+        <span class="otw-mobile-hanger" aria-hidden="true">
+          <span class="otw-door-pin"></span>
+          <svg class="otw-door-cords" viewBox="0 0 38 9" fill="none">
+            <path d="M19 1 L6 8.5 M19 1 L32 8.5" stroke="rgba(255,194,0,.62)" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+          <span class="otw-mobile-sign"><span class="otw-door-dot"></span>OPEN</span>
+        </span>
+        <span class="otw-mobile-copy">
+          <b>Open to Join &amp; Work</b>
+          <small>Full-Time &middot; Freelance &middot; Remote OK</small>
+        </span>
+        <span class="otw-mobile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
     </div>
-    <span class="otw-toggle d-none d-lg-inline-flex" tabindex="0" aria-label="Open to work: freelance and full-time, available immediately, based in Lucknow" style="margin-left:auto">
-      <span class="otw-toggle-track" aria-hidden="true"><span class="otw-toggle-knob"></span></span>
-      <span class="otw-toggle-label"><b>Open to Work</b><small>Available now</small></span>
-      <span class="otw-toggle-tip" role="tooltip">
-        <span class="otw-toggle-tip-row"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Freelance &amp; full-time roles</span>
-        <span class="otw-toggle-tip-row"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lucknow, India &middot; Remote OK</span>
-        <span class="otw-toggle-tip-row"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Immediate availability</span>
-      </span>
-    </span>
   </div>
 </nav>
 
@@ -1794,7 +1954,7 @@ class Environment {
           <span class="animated-item">Software Developer</span>
         </div>
         <p class="hero-desc" data-aos="fade-right" data-aos-duration="900" data-aos-delay="450">Software Developer with hands-on production experience in Python, Django, PHP, Laravel, and React — building and maintaining real-world applications on Linux servers. Now sharpening practical DevOps skills in Docker, Terraform, Azure, and CI/CD pipelines to bridge development with reliable, automated infrastructure.</p>
-        <div class="d-flex flex-wrap gap-3" data-aos="fade-right" data-aos-duration="900" data-aos-delay="600">
+        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start hero-cta" data-aos="fade-right" data-aos-duration="900" data-aos-delay="600">
           <button onclick="openResumeModal()" class="btn-hero btn-hero-primary magnetic" aria-label="Preview resume"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Resume</button>
           <a href="#contact" class="btn-hero btn-hero-outline magnetic"><i class="fa-solid fa-envelope"></i> Contact</a>
         </div>
@@ -2202,7 +2362,6 @@ class Environment {
     </div>
     <div class="text-center mt-5" data-aos="fade-up">
       <a href="project.html" class="see-all-btn"><i class="fa-solid fa-arrow-right"></i> See All Projects</a>
-      <p class="mt-3 mb-0" style="font-size:.85rem;color:rgba(255,255,255,.52)">or view the <a href="showcase.html" style="color:rgba(255,255,255,.78);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">visual showcase</a></p>
     </div>
   </div>
 </section>
@@ -2481,16 +2640,17 @@ class Environment {
       <a href="https://in.pinterest.com/dksilentkiller/" target="_blank" title="Pinterest" rel="noopener noreferrer"><i class="fab fa-pinterest"></i></a>
       <a href="https://youtube.com/@dksilentkiller/channel?sub_confirmation=1" target="_blank" title="YouTube" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
     </div>
-    <div class="footer-showcase-wrap">
-      <a href="showcase.html" class="footer-showcase-btn"><i class="fa-solid fa-images" aria-hidden="true"></i> Visual Showcase</a>
-    </div>
     <p class="footer-tagline">Coding, building, and shipping — a software developer at heart.</p>
     <p class="footer-credit">Designed with <i class="fa fa-heart"></i> by <a href="https://www.linkedin.com/in/dharmendra0107/" target="_blank" rel="noopener noreferrer">Dharmendra Kumar Yadav</a></p>
   </div>
 </footer>
 
 <button class="scroll-top-btn" id="scrollTopBtn" title="Back to top" aria-label="Scroll to top">
-  <i class="fa-solid fa-arrow-up"></i>
+  <svg class="scroll-top-progress" viewBox="0 0 52 52" aria-hidden="true">
+    <circle class="scroll-top-track" cx="26" cy="26" r="24" />
+    <circle class="scroll-top-arc" id="scrollTopArc" cx="26" cy="26" r="24" />
+  </svg>
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
 </button>
 
 <div class="music-widget" id="musicWidget">
@@ -2515,13 +2675,6 @@ class Environment {
 <audio id="bgMusic" loop preload="none">
   <source src="audio/theme.mp3" type="audio/mpeg"/>
 </audio>
-
-<div class="mobile-bottom-tab d-lg-none" aria-label="Mobile quick navigation">
-  <a href="project.html" class="mobile-bottom-tab-link">
-    <i class="fa-solid fa-diagram-project"></i>
-    <span>Projects</span>
-  </a>
-</div>
 
 <script>
   window.addEventListener('load', function() {
@@ -2613,12 +2766,63 @@ class Environment {
     });
   })();
 
-  document.querySelectorAll('#navMenu .nav-link').forEach(function(link) {
+  document.querySelectorAll('#navMenu .nav-link, #otwMobileCard').forEach(function(link) {
     link.addEventListener('click', function() {
       var collapse = document.getElementById('navMenu');
-      if (collapse.classList.contains('show')) { bootstrap.Collapse.getInstance(collapse)?.hide(); }
+      if (collapse && collapse.classList.contains('show')) { bootstrap.Collapse.getInstance(collapse)?.hide(); }
     });
   });
+
+  (function() {
+    var wrap = document.getElementById('otwDoorWrap');
+    var trigger = document.getElementById('otwDoorTrigger');
+    var cta = document.getElementById('otwDoorCta');
+    if (!wrap || !trigger) return;
+
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function goToContact() {
+      setOpen(false);
+      trigger.blur();
+      var target = document.getElementById('contact');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    trigger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var canHover = window.innerWidth >= 992 && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (canHover) {
+        goToContact();
+        return;
+      }
+      var nextOpen = !wrap.classList.contains('is-open');
+      setOpen(nextOpen);
+      if (!nextOpen) trigger.blur();
+    });
+
+    if (cta) {
+      cta.addEventListener('click', function() {
+        setOpen(false);
+        trigger.blur();
+      });
+    }
+
+    document.addEventListener('click', function(e) {
+      if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+  })();
   (function() {
     var navbar = document.getElementById('siteNavbar');
     if (!navbar) return;
@@ -2628,7 +2832,12 @@ class Environment {
     function updateNavbar() {
       var y = window.scrollY || 0, delta = y - lastScrollY, isNearTop = y < 40;
       if (isNearTop) { navbar.classList.remove('navbar-hidden'); navbar.classList.add('navbar-visible'); }
-      else if (delta > THRESHOLD) { navbar.classList.add('navbar-hidden'); navbar.classList.remove('navbar-visible'); }
+      else if (delta > THRESHOLD) {
+        navbar.classList.add('navbar-hidden'); navbar.classList.remove('navbar-visible');
+        var dw = document.getElementById('otwDoorWrap'), dt = document.getElementById('otwDoorTrigger');
+        if (dw) dw.classList.remove('is-open');
+        if (dt) dt.setAttribute('aria-expanded', 'false');
+      }
       else if (delta < -THRESHOLD) { navbar.classList.remove('navbar-hidden'); navbar.classList.add('navbar-visible'); }
       if (isNearTop || Math.abs(delta) > THRESHOLD) { lastScrollY = y; }
       ticking = false;
@@ -2638,7 +2847,23 @@ class Environment {
   })();
   (function() {
     var btn = document.getElementById('scrollTopBtn');
-    window.addEventListener('scroll', function() { btn.classList.toggle('show', window.scrollY > 350); });
+    var arc = document.getElementById('scrollTopArc');
+    if (!btn) return;
+    var circumference = 150.8;
+    var ticking = false;
+    function updateScrollTop() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+      btn.classList.toggle('show', y > 280);
+      if (arc) arc.style.strokeDashoffset = (circumference * (1 - pct)).toFixed(2);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function() {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateScrollTop); }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollTop, { passive: true });
+    updateScrollTop();
     btn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   })();
 
@@ -2810,16 +3035,37 @@ class Environment {
     try {
       var dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing');
       if (!dot || !ring) return;
-      var mx = 0, my = 0, rx = 0, ry = 0;
-      document.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
-      function animRing() { rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
-      animRing();
+      var fineMq = window.matchMedia('(pointer: fine) and (hover: hover)');
+      var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var enabled = false, rafId = 0, mx = 0, my = 0, rx = 0, ry = 0;
+
+      function animRing() {
+        if (!enabled) { rafId = 0; return; }
+        rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+        rafId = requestAnimationFrame(animRing);
+      }
+      function syncCursor() {
+        var allow = window.innerWidth > 991 && fineMq.matches && !reduceMq.matches;
+        if (allow === enabled) return;
+        enabled = allow;
+        document.body.classList.toggle('cursor-ready', allow);
+        if (allow && !rafId) rafId = requestAnimationFrame(animRing);
+        if (!allow && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      }
+      document.addEventListener('mousemove', function(e) {
+        if (!enabled) return;
+        mx = e.clientX; my = e.clientY;
+        dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      });
       var hoverEls = document.querySelectorAll('a,button,.nav-link,.journey-exp-card,.cert-card,.see-all-btn,.footer-cta-btn,.sk-chip,.sk-bcard');
       hoverEls.forEach(function(el) {
-        el.addEventListener('mouseenter', function() { dot.classList.add('hovered'); ring.classList.add('hovered'); });
+        el.addEventListener('mouseenter', function() { if (!enabled) return; dot.classList.add('hovered'); ring.classList.add('hovered'); });
         el.addEventListener('mouseleave', function() { dot.classList.remove('hovered'); ring.classList.remove('hovered'); });
       });
-      document.body.classList.add('cursor-ready');
+      window.addEventListener('resize', syncCursor, { passive: true });
+      if (fineMq.addEventListener) fineMq.addEventListener('change', syncCursor);
+      syncCursor();
     } catch (err) {}
   })();
 
@@ -3073,8 +3319,7 @@ class Environment {
     { section: 'Actions',  label: 'Open LinkedIn',  sub: 'linkedin.com/in/dharmendra0107', icon: 'fab fa-linkedin', action: function() { window.open('https://www.linkedin.com/in/dharmendra0107/','_blank'); } },
     { section: 'Actions',  label: 'Send Email',     sub: 'dkmom00@gmail.com',   icon: 'fa-solid fa-paper-plane',  action: function() { window.location='mailto:dkmom00@gmail.com'; } },
     { section: 'Actions',  label: 'WhatsApp',       sub: '+91 6306008818',      icon: 'fab fa-whatsapp',          action: function() { window.open('https://api.whatsapp.com/send/?phone=916306008818','_blank'); } },
-    { section: 'Pages',    label: 'All Projects',    sub: 'project.html',        icon: 'fa-solid fa-arrow-right',  action: function() { window.location='project.html'; } },
-    { section: 'Pages',    label: 'Visual Showcase', sub: 'showcase.html',       icon: 'fa-solid fa-images',       action: function() { window.location='showcase.html'; } }
+    { section: 'Pages',    label: 'All Projects',   sub: 'project.html',        icon: 'fa-solid fa-arrow-right',  action: function() { window.location='project.html'; } }
   ];
   var filtered = items, sel = 0;
   function render(query) {
@@ -3281,6 +3526,5 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { ['c
   document.querySelectorAll('.sk-bcard').forEach(function(c){ obs.observe(c); });
 })();
 </script>
-<script src="pwa-install.js" defer></script>
 </body>
 </html>

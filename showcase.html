@@ -2,18 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Showcase &amp; Visual Lab — Dharmendra Kumar Yadav</title>
   <meta name="description" content="Interactive visual showcase by Dharmendra Kumar Yadav — explore websites, client builds, ERP systems, and dashboards with instant search, meta filters, 3D stage, bento, and orbit views." />
   <meta name="theme-color" content="#000000" />
   <link rel="shortcut icon" href="images/dklogo.png" type="image/x-png" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="DK Portfolio" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -331,12 +324,19 @@
   .footer-credit{color:rgba(255,255,255,.5);font-size:.85rem}
   .footer-credit a{color:var(--gold)}
 
-  .scroll-top-btn{position:fixed;bottom:28px;right:28px;width:50px;height:50px;border-radius:50%;
-    color:#181818;display:flex;align-items:center;justify-content:center;font-size:1.2rem;z-index:9998;
-    opacity:0;pointer-events:none;border:2px solid var(--gold);cursor:pointer}
+  .scroll-top-btn{position:fixed;bottom:28px;right:28px;width:52px;height:52px;border-radius:50%;
+    color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.05rem;z-index:9998;
+    opacity:0;pointer-events:none;border:none;padding:0;cursor:pointer;overflow:hidden;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    transition:opacity .35s ease,transform .28s var(--ease),color .25s ease,background-position .38s var(--ease)}
   .scroll-top-btn.show{opacity:1;pointer-events:auto}
-  .scroll-top-btn:hover{color:var(--gold)}
-  .mobile-bottom-tab{display:none}
+  .scroll-top-btn:hover{transform:translateY(-3px);color:var(--gold)}
+  .scroll-top-btn i{position:relative;z-index:2;transition:transform .25s var(--ease)}
+  .scroll-top-btn:hover i{transform:translateY(-2px)}
+  .scroll-top-progress{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;z-index:3}
+  .scroll-top-track{fill:none;stroke:rgba(255,194,0,.22);stroke-width:2}
+  .scroll-top-arc{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;
+    stroke-dasharray:150.8;stroke-dashoffset:150.8;transition:stroke-dashoffset .08s linear}
 
   /* ── RESPONSIVE: TABLET & MOBILE ── */
   @media(max-width:991px){
@@ -347,17 +347,13 @@
     .kb-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
     .kb-tile.kb-wide,.kb-tile.kb-hero{grid-column:span 2}
     .kb-tile.kb-tall,.kb-tile.kb-hero{grid-row:span 1}
-    .mobile-bottom-tab{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));
-      z-index:9997;display:flex;justify-content:center;pointer-events:none;gap:8px}
-    .mobile-bottom-tab-link{pointer-events:auto;flex:1;display:flex;align-items:center;gap:8px;justify-content:center;
-      padding:12px 16px;border-radius:18px;border:1px solid rgba(255,194,0,.18);
-      backdrop-filter:blur(18px);color:rgba(255,255,255,.88)!important;font-weight:700;font-size:.88rem}
-    .mobile-bottom-tab-link i{color:var(--gold)}
-    .mobile-bottom-tab-link:hover{border-color:rgba(255,194,0,.35);color:var(--gold)!important}
-    .scroll-top-btn{bottom:calc(78px + env(safe-area-inset-bottom))}
+    body.cursor-ready,body.cursor-ready *{cursor:auto!important}
+    .cursor-dot,.cursor-ring{display:none!important;opacity:0!important}
+    .scroll-top-btn{bottom:calc(20px + env(safe-area-inset-bottom));right:16px}
   }
   @media(max-width:768px){
-    body{padding-top:0;padding-bottom:84px}
+    body{padding-top:0}
+    .scroll-top-btn{width:46px;height:46px;font-size:.98rem}
     .sc-toolbar{top:0;padding:10px 0}
     .sc-search-wrap{max-width:none;width:100%}
     .sc-sort-menu{right:auto;left:0}
@@ -381,15 +377,15 @@
     .sc-search-kbd{display:none}
   }
 
-  /* Disable custom cursor on touch devices */
-  @media(pointer:coarse){
-    .cursor-dot,.cursor-ring{display:none!important}
+  /* Disable custom cursor on touch or small screens */
+  @media(pointer:coarse),(hover:none),(max-width:991px){
+    .cursor-dot,.cursor-ring{display:none!important;opacity:0!important}
   }
 
   /* ═══ LEFT-TO-RIGHT COLOR FILL HOVER EFFECT (no hover shadow/glow) ═══ */
   .sc-btn-solid,.sc-btn-outline,.sc-mode-btn,.sc-sort-btn,
   .sc-pill,.sc-meta-chip,.sc-link-btn,.sc-preview-btn,.cf-nav,.kb-go,.sc-modal-close,
-  .footer-socials a,.scroll-top-btn,.mobile-bottom-tab-link{
+  .footer-socials a,.scroll-top-btn{
     --fill-rest:transparent;
     --fill-hover:var(--gold);
     background-color:transparent;
@@ -401,19 +397,19 @@
     background-clip:padding-box;
     transition:opacity .32s ease,border-color .3s ease,color .3s ease,background-position .38s var(--ease);
   }
-  .sc-btn-solid,.scroll-top-btn{--fill-rest:var(--gold);--fill-hover:#181818}
+  .sc-btn-solid{--fill-rest:var(--gold);--fill-hover:#181818}
+  .scroll-top-btn{--fill-rest:rgba(18,18,18,.78);--fill-hover:rgba(255,194,0,.16)}
   .sc-mode-btn,.sc-pill{--fill-hover:rgba(255,194,0,.12)}
   .sc-meta-chip{--fill-rest:rgba(255,255,255,.04)}
   .sc-preview-btn{--fill-rest:rgba(255,194,0,.08)}
   .cf-nav,.kb-go{--fill-rest:rgba(255,194,0,.1)}
   .sc-modal-close{--fill-rest:rgba(255,255,255,.06);--fill-hover:rgba(255,194,0,.16)}
   .footer-socials a{--fill-hover:rgba(255,194,0,.12)}
-  .mobile-bottom-tab-link{--fill-rest:rgba(18,18,18,.8);--fill-hover:rgba(255,194,0,.12)}
 
   .sc-btn-solid:hover,.sc-btn-outline:hover,
   .sc-mode-btn:hover,.sc-pill:hover,.sc-meta-chip:hover,.sc-link-btn:hover,
   .sc-preview-btn:hover,.cf-nav:hover,.kb-go:hover,.sc-modal-close:hover,.footer-socials a:hover,
-  .scroll-top-btn:hover,.mobile-bottom-tab-link:hover{
+  .scroll-top-btn:hover{
     background-position:0 0;
   }
 
@@ -583,12 +579,13 @@
   </div>
 </footer>
 
-<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
-
-<div class="mobile-bottom-tab">
-  <a href="index.html" class="mobile-bottom-tab-link"><i class="fa-solid fa-house"></i> Home</a>
-  <a href="project.html" class="mobile-bottom-tab-link"><i class="fa-solid fa-layer-group"></i> Projects</a>
-</div>
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+  <svg class="scroll-top-progress" viewBox="0 0 52 52" aria-hidden="true">
+    <circle class="scroll-top-track" cx="26" cy="26" r="24" />
+    <circle class="scroll-top-arc" id="scrollTopArc" cx="26" cy="26" r="24" />
+  </svg>
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1540,36 +1537,69 @@ var SHOWCASE_ITEMS = [
     }
   });
 
-  /* Scroll-to-top button */
+  /* Scroll-to-top button with dynamic circular border progress */
   var topBtn = document.getElementById('scrollTopBtn');
+  var topArc = document.getElementById('scrollTopArc');
+  var topCircumference = 150.8;
+  var topTicking = false;
+  function updateScrollTop() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+    if (topBtn) topBtn.classList.toggle('show', y > 280);
+    if (topArc) topArc.style.strokeDashoffset = (topCircumference * (1 - pct)).toFixed(2);
+    topTicking = false;
+  }
   window.addEventListener('scroll', function () {
-    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 350);
+    if (!topTicking) {
+      topTicking = true;
+      requestAnimationFrame(updateScrollTop);
+    }
   }, { passive: true });
-  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  window.addEventListener('resize', updateScrollTop, { passive: true });
+  updateScrollTop();
+  if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  /* Custom cursor (fine pointers only) */
-  if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  /* Custom cursor (desktop fine pointer only, hidden on <= 991px) */
+  (function () {
     var dot = document.getElementById('cursorDot');
     var ring = document.getElementById('cursorRing');
-    var mx = 0, my = 0, rx = 0, ry = 0;
+    if (!dot || !ring) return;
+    var fineMq = window.matchMedia('(pointer: fine) and (hover: hover)');
+    var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var enabled = false, rafId = 0, mx = 0, my = 0, rx = 0, ry = 0;
+
+    function loop() {
+      if (!enabled) { rafId = 0; return; }
+      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      rafId = requestAnimationFrame(loop);
+    }
+    function syncCursorState() {
+      var allow = window.innerWidth > 991 && fineMq.matches && !reduceMq.matches;
+      if (allow === enabled) return;
+      enabled = allow;
+      document.body.classList.toggle('cursor-ready', allow);
+      if (allow && !rafId) rafId = requestAnimationFrame(loop);
+      if (!allow && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
     document.addEventListener('mousemove', function (e) {
+      if (!enabled) return;
       mx = e.clientX; my = e.clientY;
       dot.style.left = mx + 'px'; dot.style.top = my + 'px';
     });
-    (function loop() {
-      rx += (mx - rx) * .16; ry += (my - ry) * .16;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(loop);
-    })();
     document.addEventListener('mouseover', function (e) {
+      if (!enabled) return;
       if (e.target.closest('a,button,.sc-media,.kb-tile,.orb-item,.cf-slide,.hc-card')) {
         dot.classList.add('hovered'); ring.classList.add('hovered');
       } else {
         dot.classList.remove('hovered'); ring.classList.remove('hovered');
       }
     });
-    document.body.classList.add('cursor-ready');
-  }
+    window.addEventListener('resize', syncCursorState, { passive: true });
+    if (fineMq.addEventListener) fineMq.addEventListener('change', syncCursorState);
+    syncCursorState();
+  })();
 
   /* Particles background */
   window.addEventListener('load', function () {
@@ -1595,6 +1625,5 @@ var SHOWCASE_ITEMS = [
   });
 })();
 </script>
-<script src="pwa-install.js" defer></script>
 </body>
 </html>
